@@ -1,0 +1,48 @@
+backend:
+  # git-gateway is the Netlify proxy that lets Decap CMS write to your
+  # GitHub repo without exposing a personal access token in the browser.
+  # It only works when Netlify Identity + Git Gateway are both enabled
+  # in the Netlify dashboard (see SETUP.md).
+  name: git-gateway
+  branch: main          # Change to "master" if your repo uses that branch name
+
+# Media files uploaded via the CMS are stored here.
+# They will be committed to your repo alongside your other files.
+media_folder: "Photos/blog"
+public_folder: "/Photos/blog"
+
+# All posts are stored in ONE JSON file as an array — simple, no per-file overhead.
+collections:
+  - name: "blog"
+    label: "Blog Posts"
+    # "file" collection = one specific file; we use a list widget inside it.
+    files:
+      - name: "posts"
+        label: "All Blog Posts"
+        file: "content/posts.json"
+        # The top-level key in the JSON object that holds the array of posts.
+        fields:
+          - label: "Posts"
+            name: "posts"
+            widget: "list"
+            # Each item in the list has these fields:
+            fields:
+              - { label: "Title",     name: "title",     widget: "string" }
+              - { label: "Slug",      name: "slug",      widget: "string",
+                  hint: "URL-friendly ID, e.g. daily-yoga-focus (no spaces)" }
+              - { label: "Category",  name: "category",  widget: "string",
+                  hint: "e.g. Yoga & Mindfulness, Sports Strategy, Education" }
+              - { label: "Date",      name: "date",      widget: "datetime",
+                  format: "YYYY-MM-DD", date_format: "YYYY-MM-DD",
+                  time_format: false }
+              - { label: "Cover Image", name: "image",   widget: "image",
+                  required: false,
+                  hint: "Upload an image, or paste a full URL (Unsplash etc.)" }
+              - { label: "Excerpt",   name: "excerpt",   widget: "text",
+                  hint: "Short description shown on the blog card." }
+              - { label: "Body",      name: "body",      widget: "markdown",
+                  required: false,
+                  hint: "Full article content (optional for now)." }
+              - { label: "Published", name: "published", widget: "boolean",
+                  default: true,
+                  hint: "Uncheck to hide this post from the website." }
