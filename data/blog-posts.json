@@ -1,0 +1,35 @@
+[
+  {
+    "id": "daily-yoga-student-focus",
+    "title": "The Importance of Daily Yoga for Student Focus",
+    "slug": "daily-yoga-student-focus",
+    "category": "Yoga & Mindfulness",
+    "date": "2026-01-15",
+    "imageUrl": "https://images.unsplash.com/photo-1599901860904-17e6ed7083a0?q=80&w=800&auto=format&fit=crop",
+    "excerpt": "Discover how a short morning yoga routine can significantly enhance concentration and reduce anxiety among students.",
+    "body": "Daily yoga practice helps students develop mindfulness, stress tolerance, and physical posture. Simple breathing exercises (Pranayama) combined with gentle stretches before morning classes significantly improve attention spans during lectures and reduce test anxiety.",
+    "published": true
+  },
+  {
+    "id": "volleyball-team-cohesion",
+    "title": "Volleyball Strategies: Building Team Cohesion",
+    "slug": "volleyball-team-cohesion",
+    "category": "Sports Strategy",
+    "date": "2026-02-10",
+    "imageUrl": "https://images.unsplash.com/photo-1612872087720-bb876e2e67d1?q=80&w=800&auto=format&fit=crop",
+    "excerpt": "Explore effective drills and psychological approaches to foster strong teamwork and communication on the volleyball court.",
+    "body": "Team cohesion in volleyball relies heavily on communication and mutual trust. Incorporating cooperative rotational drills and tactical positioning exercises builds fast decision-making and on-court synergy.",
+    "published": true
+  },
+  {
+    "id": "physical-education-elementary",
+    "title": "Integrating Physical Education into Everyday Elementary Learning",
+    "slug": "physical-education-elementary",
+    "category": "Education",
+    "date": "2026-03-05",
+    "imageUrl": "https://images.unsplash.com/photo-1427504494785-3a9ca7044f45?q=80&w=800&auto=format&fit=crop",
+    "excerpt": "Actionable tips for elementary teachers to incorporate movement breaks and active learning into standard curriculum.",
+    "body": "Integrating short movement breaks throughout the school day improves student engagement and retention. Simple physical activities integrated into mathematics or language lessons help young learners burn energy while retaining key concepts.",
+    "published": true
+  }
+]

@@ -1,0 +1,20 @@
+[
+  {
+    "id": "insta-1",
+    "imageUrl": "Photos/pravin-profile.png",
+    "caption": "Conducting early morning yoga session with school students. Mindfulness starts early! 🧘‍♂️✨ #YogaInEducation #HealthAndFitness",
+    "date": "2026-03-10"
+  },
+  {
+    "id": "insta-2",
+    "imageUrl": "https://images.unsplash.com/photo-1612872087720-bb876e2e67d1?q=80&w=800&auto=format&fit=crop",
+    "caption": "Volleyball tournament finals! Proud of our young athletes for their discipline and team spirit. 🏐🏆 #SportsCoaching #Volleyball",
+    "date": "2026-02-22"
+  },
+  {
+    "id": "insta-3",
+    "imageUrl": "https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?q=80&w=800&auto=format&fit=crop",
+    "caption": "Physical fitness drills and outdoor training routine. Consistency is key to long-term health. 💪🏃‍♂️ #PhysicalEducation #ActiveLifestyle",
+    "date": "2026-01-30"
+  }
+]

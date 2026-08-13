@@ -37,8 +37,10 @@
                 <li><a href="#experience">Experience</a></li>
                 <li><a href="#education">Education</a></li>
                 <li><a href="#blog">Blog</a></li>
-                <li><a href="https://www.youtube.com/@pravindahiya5" target="_blank" rel="noopener noreferrer" class="nav-yt"><i class='bx bxl-youtube'></i> YouTube</a></li>
+                <li><a href="#gallery">Gallery</a></li>
+                <li><a href="https://www.youtube.com/@pravindahiya5" target="_blank" rel="noopener noreferrer" class="nav-yt" id="nav-yt-link"><i class='bx bxl-youtube'></i> YouTube</a></li>
                 <li><a href="#contact" class="btn-nav">Contact</a></li>
+                <li><a href="admin/" class="nav-admin-link" style="opacity: 0.7; font-size: 0.88rem;"><i class='bx bx-lock-alt'></i> Admin</a></li>
             </ul>
             <div class="menu-icon" id="menu-icon" aria-label="Toggle Navigation">
                 <span></span>
@@ -51,34 +53,31 @@
     <!-- Hero Section -->
     <header class="hero" id="home">
         <div class="hero-content">
-            <span class="badge">Physical Education &amp; Yoga</span>
-            <h1 class="headline">Empowering <span class="headline-accent">Minds &amp; Bodies</span> Through Sports and Education.</h1>
-            <p class="sub-headline">Hi, I am <strong>Pravin Kumar Dahiya</strong> — A dedicated Physical Education
-                Teacher, Yoga Instructor, and Educator.</p>
+            <span class="badge" id="hero-badge">Physical Education &amp; Yoga</span>
+            <h1 class="headline" id="hero-headline">Empowering <span class="headline-accent">Minds &amp; Bodies</span> Through Sports and Education.</h1>
+            <p class="sub-headline" id="hero-subheadline">Hi, I am <strong>Pravin Kumar Dahiya</strong> — A dedicated Physical Education Teacher, Yoga Instructor, and Educator.</p>
             <div class="hero-cta">
-                <a href="https://www.youtube.com/@pravindahiya5" target="_blank" rel="noopener noreferrer" class="btn btn-youtube">
+                <a href="https://www.youtube.com/@pravindahiya5" target="_blank" rel="noopener noreferrer" class="btn btn-youtube" id="hero-yt-btn">
                     <i class='bx bxl-youtube'></i> YouTube Channel
                 </a>
                 <a href="#blog" class="btn btn-primary">Read My Blog</a>
                 <a href="#contact" class="btn btn-secondary">Contact Me</a>
             </div>
             <div class="hero-socials">
-                <a href="https://www.youtube.com/@pravindahiya5" target="_blank" rel="noopener noreferrer" class="social-icon youtube" title="YouTube Channel">
+                <a href="https://www.youtube.com/@pravindahiya5" target="_blank" rel="noopener noreferrer" class="social-icon youtube" id="hero-yt-icon" title="YouTube Channel">
                     <i class='bx bxl-youtube'></i>
                 </a>
-                <a href="mailto:pravinsajjanpur@gmail.com" class="social-icon email" title="Email">
+                <a href="mailto:pravinsajjanpur@gmail.com" class="social-icon email" id="hero-email-icon" title="Email">
                     <i class='bx bx-envelope'></i>
                 </a>
-                <a href="tel:+918871195005" class="social-icon phone" title="Phone">
+                <a href="tel:+918871195005" class="social-icon phone" id="hero-phone-icon" title="Phone">
                     <i class='bx bx-phone'></i>
                 </a>
             </div>
         </div>
         <div class="hero-image-wrapper">
             <div class="hero-shape"></div>
-            <!-- Using a premium stylized placeholder for the educator -->
-            <img src="Photos/pravin-profile.png"
-                alt="Pravin Kumar Dahiya" class="hero-img">
+            <img src="Photos/pravin-profile.png" alt="Pravin Kumar Dahiya" class="hero-img" id="hero-img">
         </div>
     </header>
 
@@ -92,25 +91,23 @@
             <div class="about-grid">
                 <div class="about-text">
                     <h3>Career Objective</h3>
-                    <p>Adept and committed educator with extensive experience in physical education, sports coaching,
-                        and classroom instruction. Dedicated to creating an engaging, disciplined atmosphere conducive
-                        to student learning while ensuring comprehensive physical and academic development.</p>
+                    <p id="about-career-obj">Adept and committed educator with extensive experience in physical education, sports coaching, and classroom instruction. Dedicated to creating an engaging, disciplined atmosphere conducive to student learning while ensuring comprehensive physical and academic development.</p>
                 </div>
                 <div class="about-details">
                     <div class="detail-card">
                         <i class='bx bx-calendar'></i>
                         <h4>Born</h4>
-                        <p>May 1, 1982</p>
+                        <p id="about-born">May 1, 1982</p>
                     </div>
                     <div class="detail-card">
                         <i class='bx bx-map'></i>
                         <h4>Based In</h4>
-                        <p>Satna, M.P.</p>
+                        <p id="about-based-in">Satna, M.P.</p>
                     </div>
                     <div class="detail-card">
                         <i class='bx bx-heart'></i>
                         <h4>Interests</h4>
-                        <p>Reading, Sport training, Yoga training, Cricket</p>
+                        <p id="about-interests">Reading, Sport training, Yoga training, Cricket</p>
                     </div>
                 </div>
             </div>
@@ -124,7 +121,7 @@
                 <h2>Professional Experience</h2>
                 <div class="divider mx-auto"></div>
             </div>
-            <div class="timeline">
+            <div class="timeline" id="experience-timeline">
                 <div class="timeline-item">
                     <div class="timeline-dot"></div>
                     <div class="timeline-content">
@@ -132,8 +129,7 @@
                             <h3>Yoga and Sports Teacher</h3>
                             <span class="duration">3 Years</span>
                         </div>
-                        <p>Instructed students in physical education, organized sporting events, and conducted daily
-                            yoga sessions for mental/physical well-being.</p>
+                        <p>Instructed students in physical education, organized sporting events, and conducted daily yoga sessions for mental/physical well-being.</p>
                     </div>
                 </div>
                 <div class="timeline-item">
@@ -143,8 +139,7 @@
                             <h3>Sports Teacher</h3>
                             <span class="duration">Three Years</span>
                         </div>
-                        <p>Coached students in various sports, specializing in volleyball and general athletics. Focused
-                            on skill development and teamwork.</p>
+                        <p>Coached students in various sports, specializing in volleyball and general athletics. Focused on skill development and teamwork.</p>
                     </div>
                 </div>
                 <div class="timeline-item">
@@ -154,8 +149,7 @@
                             <h3>Guest Teacher - Elementary</h3>
                             <span class="duration">1 Year | Govt. School, Badhoura</span>
                         </div>
-                        <p>Provided classroom supervision, delivered curriculum, and supported foundational learning for
-                            elementary students.</p>
+                        <p>Provided classroom supervision, delivered curriculum, and supported foundational learning for elementary students.</p>
                     </div>
                 </div>
             </div>
@@ -169,10 +163,10 @@
                 <!-- Education -->
                 <div class="education-section">
                     <div class="section-header">
-                        <h2>Education & Certifications</h2>
+                        <h2>Education &amp; Certifications</h2>
                         <div class="divider"></div>
                     </div>
-                    <div class="edu-grid">
+                    <div class="edu-grid" id="education-grid">
                         <div class="edu-card">
                             <i class='bx bxs-graduation'></i>
                             <h4>MP TET (2nd Grade)</h4>
@@ -193,7 +187,7 @@
                         </div>
                         <div class="edu-card">
                             <i class='bx bx-building-house'></i>
-                            <h4>12th & 10th</h4>
+                            <h4>12th &amp; 10th</h4>
                             <p>Art in Basic Education</p>
                             <span class="school">MP Board, Bhopal</span>
                         </div>
@@ -209,38 +203,40 @@
                 <!-- Skills -->
                 <div class="skills-section" id="skills">
                     <div class="section-header">
-                        <h2>Skills & Expertise</h2>
+                        <h2>Skills &amp; Expertise</h2>
                         <div class="divider"></div>
                     </div>
 
-                    <div class="skill-group">
-                        <h4>Athletics & Yoga</h4>
-                        <div class="tags">
-                            <span class="tag">Volleyball Specialist</span>
-                            <span class="tag">School Games Coordinator</span>
-                            <span class="tag">Yoga Instructor</span>
-                            <span class="tag">Physical Training</span>
-                            <span class="tag">All School Games Instructor</span>
+                    <div id="skills-container">
+                        <div class="skill-group">
+                            <h4>Athletics &amp; Yoga</h4>
+                            <div class="tags">
+                                <span class="tag">Volleyball Specialist</span>
+                                <span class="tag">School Games Coordinator</span>
+                                <span class="tag">Yoga Instructor</span>
+                                <span class="tag">Physical Training</span>
+                                <span class="tag">All School Games Instructor</span>
+                            </div>
                         </div>
-                    </div>
 
-                    <div class="skill-group mt-2">
-                        <h4>Technical & Administrative</h4>
-                        <div class="tags">
-                            <span class="tag">ITI (Electrician)</span>
-                            <span class="tag">PGDCA</span>
-                            <span class="tag">English Typing</span>
-                            <span class="tag">Hindi Typing</span>
-                            <span class="tag tag-yt"><a href="https://www.youtube.com/@pravindahiya5" target="_blank" rel="noopener noreferrer"><i class='bx bxl-youtube'></i> Content Creator</a></span>
+                        <div class="skill-group mt-2">
+                            <h4>Technical &amp; Administrative</h4>
+                            <div class="tags">
+                                <span class="tag">ITI (Electrician)</span>
+                                <span class="tag">PGDCA</span>
+                                <span class="tag">English Typing</span>
+                                <span class="tag">Hindi Typing</span>
+                                <span class="tag tag-yt"><a href="https://www.youtube.com/@pravindahiya5" target="_blank" rel="noopener noreferrer"><i class='bx bxl-youtube'></i> Content Creator</a></span>
+                            </div>
                         </div>
-                    </div>
 
-                    <div class="skill-group mt-2">
-                        <h4>Languages</h4>
-                        <div class="tags">
-                            <span class="tag">Hindi (Native)</span>
-                            <span class="tag">Bagheli (Native)</span>
-                            <span class="tag">English</span>
+                        <div class="skill-group mt-2">
+                            <h4>Languages</h4>
+                            <div class="tags">
+                                <span class="tag">Hindi (Native)</span>
+                                <span class="tag">Bagheli (Native)</span>
+                                <span class="tag">English</span>
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -257,8 +253,22 @@
                 <p class="section-subtitle">Insights on physical education, yoga, and holistic development.</p>
             </div>
 
-            <!-- Blog cards are rendered dynamically from content/posts.json by script.js -->
+            <!-- Blog cards are rendered dynamically from data/blog-posts.json by script.js -->
             <div class="blog-grid" id="blog-grid"></div>
+        </div>
+    </section>
+
+    <!-- Gallery & Instagram Section (NEW) -->
+    <section class="instagram-section" id="gallery">
+        <div class="container">
+            <div class="section-header text-center">
+                <h2>Gallery &amp; Updates</h2>
+                <div class="divider mx-auto"></div>
+                <p class="section-subtitle">Recent highlights, sports training sessions, and yoga classes.</p>
+            </div>
+
+            <!-- Gallery grid is rendered dynamically from data/instagram-posts.json by script.js -->
+            <div class="insta-grid" id="insta-grid"></div>
         </div>
     </section>
 
@@ -267,37 +277,35 @@
         <div class="container footer-container">
             <div class="footer-left">
                 <h2>Let's Connect</h2>
-                <p class="footer-desc">Interested in collaborating or have a question about my classes? Feel free to
-                    reach out.</p>
+                <p class="footer-desc" id="contact-footer-desc">Interested in collaborating or have a question about my classes? Feel free to reach out.</p>
 
                 <div class="contact-info">
                     <div class="contact-item">
                         <div class="contact-icon youtube-icon"><i class='bx bxl-youtube'></i></div>
                         <div>
                             <h4>YouTube Channel</h4>
-                            <a href="https://www.youtube.com/@pravindahiya5" target="_blank" rel="noopener noreferrer">@pravindahiya5</a>
+                            <a href="https://www.youtube.com/@pravindahiya5" target="_blank" rel="noopener noreferrer" id="contact-yt-link">@pravindahiya5</a>
                         </div>
                     </div>
                     <div class="contact-item">
                         <div class="contact-icon"><i class='bx bx-envelope'></i></div>
                         <div>
                             <h4>Email</h4>
-                            <a href="mailto:pravinsajjanpur@gmail.com">pravinsajjanpur@gmail.com</a>
+                            <a href="mailto:pravinsajjanpur@gmail.com" id="contact-email">pravinsajjanpur@gmail.com</a>
                         </div>
                     </div>
                     <div class="contact-item">
                         <div class="contact-icon"><i class='bx bx-phone'></i></div>
                         <div>
                             <h4>Phone</h4>
-                            <a href="tel:+918871195005">+91 8871195005</a>
+                            <a href="tel:+918871195005" id="contact-phone">+91 8871195005</a>
                         </div>
                     </div>
                     <div class="contact-item">
                         <div class="contact-icon"><i class='bx bx-map-pin'></i></div>
                         <div>
                             <h4>Address</h4>
-                            <p>Village - Atarahara, Post - Richhahari,<br>Tehsil - Rampur Baghelan,<br>District - Satna
-                                (M.P.) - 485111</p>
+                            <p id="contact-address">Village - Atarahara, Post - Richhahari,<br>Tehsil - Rampur Baghelan,<br>District - Satna (M.P.) - 485111</p>
                         </div>
                     </div>
                 </div>
@@ -324,7 +332,7 @@
         </div>
         <div class="footer-bottom">
             <div class="footer-socials">
-                <a href="https://www.youtube.com/@pravindahiya5" target="_blank" rel="noopener noreferrer" class="footer-yt-link">
+                <a href="https://www.youtube.com/@pravindahiya5" target="_blank" rel="noopener noreferrer" class="footer-yt-link" id="footer-yt-sub">
                     <i class='bx bxl-youtube'></i> Subscribe on YouTube
                 </a>
             </div>

@@ -1,15 +1,1200 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Blog Admin | Pravin Kumar Dahiya</title>
-  <!-- Netlify Identity Widget — handles login/logout for the CMS -->
-  <script src="https://identity.netlify.com/v1/netlify-identity-widget.js"></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Site Admin | Pravin Kumar Dahiya</title>
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  
+  <!-- Boxicons -->
+  <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
+
+  <style>
+    :root {
+      --color-primary: #3E5C4E;
+      --color-accent: #C4633B;
+      --color-bg: #F4F1EA;
+      --color-card-bg: #FFFFFF;
+      --color-text: #26302B;
+      --color-muted: #7A756D;
+      --color-border: #E4DCCF;
+      --color-danger: #D9534F;
+      --color-success: #2E7D32;
+      --radius-sm: 8px;
+      --radius-md: 14px;
+      --font-heading: 'Fraunces', serif;
+      --font-body: 'Inter', sans-serif;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: var(--font-body);
+      background-color: var(--color-bg);
+      color: var(--color-text);
+      line-height: 1.5;
+      padding-bottom: 80px;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    header.admin-header {
+      background: var(--color-primary);
+      color: #FFFFFF;
+      padding: 1rem 1.25rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.15);
+    }
+
+    .admin-header h1 {
+      font-family: var(--font-heading);
+      font-size: 1.25rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .btn-logout {
+      background: rgba(255,255,255,0.15);
+      border: none;
+      color: #FFFFFF;
+      padding: 0.4rem 0.8rem;
+      border-radius: var(--radius-sm);
+      font-size: 0.85rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 0.3rem;
+    }
+
+    /* Auth Screen */
+    .auth-container {
+      max-width: 380px;
+      margin: 4rem auto 2rem;
+      padding: 2rem 1.5rem;
+      background: var(--color-card-bg);
+      border-radius: var(--radius-md);
+      box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+      border: 1px solid var(--color-border);
+      text-align: center;
+    }
+
+    .auth-container i.icon-lock {
+      font-size: 3rem;
+      color: var(--color-primary);
+      margin-bottom: 1rem;
+    }
+
+    .auth-container h2 {
+      font-family: var(--font-heading);
+      margin-bottom: 0.5rem;
+    }
+
+    .auth-container p {
+      color: var(--color-muted);
+      font-size: 0.9rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .form-group {
+      margin-bottom: 1.25rem;
+      text-align: left;
+    }
+
+    .form-group label {
+      display: block;
+      font-weight: 600;
+      font-size: 0.85rem;
+      margin-bottom: 0.4rem;
+      color: var(--color-text);
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 0.75rem 1rem;
+      border: 1.5px solid var(--color-border);
+      border-radius: var(--radius-sm);
+      font-size: 1rem;
+      font-family: var(--font-body);
+      outline: none;
+      transition: border-color 0.2s;
+      background: #FAFAFA;
+    }
+
+    .form-control:focus {
+      border-color: var(--color-primary);
+      background: #FFFFFF;
+    }
+
+    textarea.form-control {
+      min-height: 100px;
+      resize: vertical;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      padding: 0.75rem 1.25rem;
+      font-weight: 600;
+      font-size: 0.95rem;
+      border-radius: var(--radius-sm);
+      border: none;
+      cursor: pointer;
+      transition: all 0.2s;
+      width: 100%;
+    }
+
+    .btn-primary {
+      background: var(--color-accent);
+      color: #FFFFFF;
+    }
+
+    .btn-primary:active {
+      transform: scale(0.98);
+      background: #B3542E;
+    }
+
+    .btn-secondary {
+      background: #EFEFEF;
+      color: var(--color-text);
+    }
+
+    .btn-danger {
+      background: var(--color-danger);
+      color: #FFFFFF;
+    }
+
+    /* Tab Navigation Bar */
+    .tab-bar {
+      display: flex;
+      background: var(--color-card-bg);
+      border-bottom: 1px solid var(--color-border);
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+
+    .tab-bar::-webkit-scrollbar { display: none; }
+
+    .tab-item {
+      flex: 1;
+      min-width: 90px;
+      padding: 0.85rem 0.5rem;
+      text-align: center;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--color-muted);
+      border-bottom: 3px solid transparent;
+      cursor: pointer;
+      white-space: nowrap;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.2rem;
+    }
+
+    .tab-item i { font-size: 1.3rem; }
+
+    .tab-item.active {
+      color: var(--color-primary);
+      border-bottom-color: var(--color-primary);
+      background: rgba(62,92,78,0.04);
+    }
+
+    /* Main Container */
+    .main-content {
+      max-width: 600px;
+      margin: 0 auto;
+      padding: 1.25rem 1rem;
+    }
+
+    .section-title-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1.25rem;
+    }
+
+    .section-title-bar h2 {
+      font-family: var(--font-heading);
+      font-size: 1.3rem;
+    }
+
+    .btn-add {
+      background: var(--color-primary);
+      color: #FFFFFF;
+      padding: 0.5rem 0.9rem;
+      font-size: 0.85rem;
+      border-radius: var(--radius-sm);
+      border: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 0.3rem;
+      font-weight: 600;
+    }
+
+    /* Item Card Lists */
+    .item-card {
+      background: var(--color-card-bg);
+      border-radius: var(--radius-md);
+      padding: 1rem 1.25rem;
+      margin-bottom: 1rem;
+      border: 1px solid var(--color-border);
+      box-shadow: 0 2px 6px rgba(0,0,0,0.03);
+    }
+
+    .item-card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 0.5rem;
+    }
+
+    .item-card-title {
+      font-weight: 700;
+      font-size: 1rem;
+      color: var(--color-primary);
+    }
+
+    .item-card-actions {
+      display: flex;
+      gap: 0.4rem;
+    }
+
+    .btn-icon {
+      background: #F0F0F0;
+      border: none;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--color-text);
+      cursor: pointer;
+      font-size: 1.1rem;
+    }
+
+    .btn-icon.delete { color: var(--color-danger); }
+
+    .item-card-img {
+      width: 100%;
+      height: 160px;
+      object-fit: cover;
+      border-radius: var(--radius-sm);
+      margin-bottom: 0.75rem;
+    }
+
+    .item-card-desc {
+      font-size: 0.88rem;
+      color: var(--color-muted);
+    }
+
+    /* Modal / Form Overlay */
+    .modal-overlay {
+      position: fixed;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: rgba(0,0,0,0.5);
+      z-index: 200;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+    }
+
+    .modal-overlay.active {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .modal-content {
+      background: var(--color-card-bg);
+      width: 100%;
+      max-width: 600px;
+      max-height: 90vh;
+      border-top-left-radius: 20px;
+      border-top-right-radius: 20px;
+      padding: 1.5rem;
+      overflow-y: auto;
+      transform: translateY(100%);
+      transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .modal-overlay.active .modal-content {
+      transform: translateY(0);
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1.25rem;
+      padding-bottom: 0.75rem;
+      border-bottom: 1px solid var(--color-border);
+    }
+
+    .modal-header h3 {
+      font-family: var(--font-heading);
+    }
+
+    .btn-close {
+      background: none;
+      border: none;
+      font-size: 1.5rem;
+      cursor: pointer;
+      color: var(--color-muted);
+    }
+
+    /* Photo Upload Box */
+    .photo-picker {
+      border: 2px dashed var(--color-border);
+      border-radius: var(--radius-sm);
+      padding: 1.5rem;
+      text-align: center;
+      background: #FAF8F5;
+      cursor: pointer;
+      margin-bottom: 1rem;
+      position: relative;
+    }
+
+    .photo-picker i { font-size: 2.5rem; color: var(--color-primary); margin-bottom: 0.5rem; }
+
+    .photo-picker input[type="file"] {
+      position: absolute;
+      top: 0; left: 0; width: 100%; height: 100%;
+      opacity: 0;
+      cursor: pointer;
+    }
+
+    .photo-preview {
+      width: 100%;
+      max-height: 200px;
+      object-fit: cover;
+      border-radius: var(--radius-sm);
+      margin-top: 0.5rem;
+      display: none;
+    }
+
+    /* Toast Notification */
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%) translateY(100px);
+      background: var(--color-text);
+      color: #FFFFFF;
+      padding: 0.85rem 1.25rem;
+      border-radius: var(--radius-full);
+      box-shadow: 0 6px 20px rgba(0,0,0,0.2);
+      font-size: 0.9rem;
+      font-weight: 500;
+      z-index: 300;
+      transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      max-width: 90%;
+      text-align: center;
+    }
+
+    .toast.active { transform: translateX(-50%) translateY(0); }
+    .toast.success { background: var(--color-primary); }
+    .toast.error { background: var(--color-danger); }
+
+    /* Spinner */
+    .spinner {
+      display: inline-block;
+      width: 18px;
+      height: 18px;
+      border: 3px solid rgba(255,255,255,0.3);
+      border-radius: 50%;
+      border-top-color: #FFF;
+      animation: spin 0.8s ease-in-out infinite;
+    }
+
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    .hidden { display: none !important; }
+  </style>
 </head>
 <body>
-  <!-- Decap CMS is fully self-contained; this single script tag bootstraps
-       the entire admin UI. No other HTML needed. -->
-  <script src="https://unpkg.com/decap-cms@^3.0.0/dist/decap-cms.js"></script>
+
+  <!-- Admin Header -->
+  <header class="admin-header">
+    <h1><i class='bx bx-edit'></i> Pravin Portfolio CMS</h1>
+    <button class="btn-logout hidden" id="btnLogout" onclick="handleLogout()">
+      <i class='bx bx-log-out'></i> Logout
+    </button>
+  </header>
+
+  <!-- Login View -->
+  <div id="authView" class="auth-container">
+    <i class='bx bx-lock-alt icon-lock'></i>
+    <h2>Client Login</h2>
+    <p>Enter your secret PIN to edit site content directly from your phone.</p>
+    <form id="loginForm" onsubmit="handleLogin(event)">
+      <div class="form-group">
+        <label for="pinInput">Secret PIN / Password</label>
+        <input type="password" id="pinInput" class="form-control" placeholder="Enter PIN..." required autocomplete="current-password">
+      </div>
+      <button type="submit" class="btn btn-primary" id="btnLogin">
+        <i class='bx bx-key'></i> Unlock Admin Panel
+      </button>
+    </form>
+  </div>
+
+  <!-- Main Dashboard View -->
+  <div id="dashboardView" class="hidden">
+    <!-- Tabs -->
+    <div class="tab-bar">
+      <div class="tab-item active" data-tab="blogTab" onclick="switchTab('blogTab')">
+        <i class='bx bx-news'></i> Blog
+      </div>
+      <div class="tab-item" data-tab="instaTab" onclick="switchTab('instaTab')">
+        <i class='bx bxl-instagram'></i> Gallery
+      </div>
+      <div class="tab-item" data-tab="experienceTab" onclick="switchTab('experienceTab')">
+        <i class='bx bx-briefcase'></i> Experience
+      </div>
+      <div class="tab-item" data-tab="siteInfoTab" onclick="switchTab('siteInfoTab')">
+        <i class='bx bx-cog'></i> Site Info
+      </div>
+    </div>
+
+    <div class="main-content">
+      
+      <!-- 1. BLOG TAB -->
+      <div id="blogTab" class="tab-content">
+        <div class="section-title-bar">
+          <h2>Blog Posts</h2>
+          <button class="btn-add" onclick="openBlogModal()"><i class='bx bx-plus'></i> Add Post</button>
+        </div>
+        <div id="blogList"></div>
+      </div>
+
+      <!-- 2. INSTAGRAM / GALLERY TAB -->
+      <div id="instaTab" class="tab-content hidden">
+        <div class="section-title-bar">
+          <h2>Gallery Updates</h2>
+          <button class="btn-add" onclick="openInstaModal()"><i class='bx bx-camera'></i> New Photo</button>
+        </div>
+        <div id="instaList"></div>
+      </div>
+
+      <!-- 3. EXPERIENCE & EDUCATION TAB -->
+      <div id="experienceTab" class="tab-content hidden">
+        <div class="section-title-bar">
+          <h2>Work Timeline</h2>
+          <button class="btn-add" onclick="openExpModal()"><i class='bx bx-plus'></i> Add Role</button>
+        </div>
+        <div id="experienceList"></div>
+      </div>
+
+      <!-- 4. SITE INFO & HERO TAB -->
+      <div id="siteInfoTab" class="tab-content hidden">
+        <div class="section-title-bar">
+          <h2>Hero &amp; Contact Info</h2>
+        </div>
+        <form id="siteInfoForm" onsubmit="handleSaveSiteInfo(event)">
+          <div class="item-card">
+            <h4 style="margin-bottom: 1rem; color: var(--color-primary);">Hero Section</h4>
+            <div class="form-group">
+              <label>Hero Badge Tag</label>
+              <input type="text" id="heroBadgeInput" class="form-control">
+            </div>
+            <div class="form-group">
+              <label>Headline Prefix</label>
+              <input type="text" id="headlinePrefixInput" class="form-control">
+            </div>
+            <div class="form-group">
+              <label>Headline Accent (Highlighted Words)</label>
+              <input type="text" id="headlineAccentInput" class="form-control">
+            </div>
+            <div class="form-group">
+              <label>Headline Suffix</label>
+              <input type="text" id="headlineSuffixInput" class="form-control">
+            </div>
+            <div class="form-group">
+              <label>Sub-Headline / Introduction</label>
+              <textarea id="subHeadlineInput" class="form-control"></textarea>
+            </div>
+          </div>
+
+          <div class="item-card">
+            <h4 style="margin-bottom: 1rem; color: var(--color-primary);">About Me Section</h4>
+            <div class="form-group">
+              <label>Career Objective Paragraph</label>
+              <textarea id="careerObjInput" class="form-control" rows="4"></textarea>
+            </div>
+            <div class="form-group">
+              <label>Born Date</label>
+              <input type="text" id="bornInput" class="form-control">
+            </div>
+            <div class="form-group">
+              <label>Based In Location</label>
+              <input type="text" id="basedInInput" class="form-control">
+            </div>
+            <div class="form-group">
+              <label>Interests</label>
+              <input type="text" id="interestsInput" class="form-control">
+            </div>
+          </div>
+
+          <div class="item-card">
+            <h4 style="margin-bottom: 1rem; color: var(--color-primary);">Contact Information</h4>
+            <div class="form-group">
+              <label>Email Address</label>
+              <input type="email" id="emailInput" class="form-control">
+            </div>
+            <div class="form-group">
+              <label>Phone Number</label>
+              <input type="text" id="phoneInput" class="form-control">
+            </div>
+            <div class="form-group">
+              <label>YouTube Channel Link</label>
+              <input type="url" id="ytUrlInput" class="form-control">
+            </div>
+            <div class="form-group">
+              <label>Full Address</label>
+              <textarea id="addressInput" class="form-control"></textarea>
+            </div>
+          </div>
+
+          <button type="submit" class="btn btn-primary" style="margin-top: 1rem;">
+            <i class='bx bx-save'></i> Save Site Info Changes
+          </button>
+        </form>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- MODAL: BLOG POST FORM -->
+  <div class="modal-overlay" id="blogModal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3 id="blogModalTitle">Add Blog Post</h3>
+        <button class="btn-close" onclick="closeBlogModal()">&times;</button>
+      </div>
+      <form id="blogForm" onsubmit="handleSaveBlog(event)">
+        <input type="hidden" id="blogId">
+        <div class="form-group">
+          <label>Title</label>
+          <input type="text" id="blogTitle" class="form-control" required placeholder="e.g. Yoga Benefits for Students">
+        </div>
+        <div class="form-group">
+          <label>Category</label>
+          <input type="text" id="blogCategory" class="form-control" required placeholder="e.g. Yoga & Mindfulness">
+        </div>
+        <div class="form-group">
+          <label>Date</label>
+          <input type="date" id="blogDate" class="form-control" required>
+        </div>
+        <div class="form-group">
+          <label>Cover Photo (Choose from Phone)</label>
+          <div class="photo-picker">
+            <i class='bx bx-cloud-upload'></i>
+            <div>Tap to select photo from gallery</div>
+            <input type="file" accept="image/*" onchange="previewImage(this, 'blogPhotoPreview', 'blogPhotoBase64')">
+          </div>
+          <input type="hidden" id="blogPhotoBase64">
+          <input type="text" id="blogImageUrl" class="form-control" placeholder="or paste Image URL / path..." style="margin-top: 0.5rem;">
+          <img id="blogPhotoPreview" class="photo-preview">
+        </div>
+        <div class="form-group">
+          <label>Short Excerpt (Summary)</label>
+          <textarea id="blogExcerpt" class="form-control" rows="2" required></textarea>
+        </div>
+        <div class="form-group">
+          <label>Full Article Body Content</label>
+          <textarea id="blogBody" class="form-control" rows="5"></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary">
+          <i class='bx bx-check-circle'></i> Save Blog Post
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: INSTAGRAM POST FORM -->
+  <div class="modal-overlay" id="instaModal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3 id="instaModalTitle">New Gallery Photo</h3>
+        <button class="btn-close" onclick="closeInstaModal()">&times;</button>
+      </div>
+      <form id="instaForm" onsubmit="handleSaveInsta(event)">
+        <input type="hidden" id="instaId">
+        <div class="form-group">
+          <label>Select Photo from Phone Camera/Gallery</label>
+          <div class="photo-picker">
+            <i class='bx bx-camera'></i>
+            <div>Tap to upload photo</div>
+            <input type="file" accept="image/*" onchange="previewImage(this, 'instaPhotoPreview', 'instaPhotoBase64')">
+          </div>
+          <input type="hidden" id="instaPhotoBase64">
+          <input type="text" id="instaImageUrl" class="form-control" placeholder="or photo URL/path...">
+          <img id="instaPhotoPreview" class="photo-preview">
+        </div>
+        <div class="form-group">
+          <label>Post Caption</label>
+          <textarea id="instaCaption" class="form-control" rows="3" required placeholder="Write a short description or caption..."></textarea>
+        </div>
+        <div class="form-group">
+          <label>Date</label>
+          <input type="date" id="instaDate" class="form-control" required>
+        </div>
+        <button type="submit" class="btn btn-primary">
+          <i class='bx bx-cloud-upload'></i> Save &amp; Upload Update
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: EXPERIENCE FORM -->
+  <div class="modal-overlay" id="expModal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3 id="expModalTitle">Add Experience Role</h3>
+        <button class="btn-close" onclick="closeExpModal()">&times;</button>
+      </div>
+      <form id="expForm" onsubmit="handleSaveExp(event)">
+        <input type="hidden" id="expId">
+        <div class="form-group">
+          <label>Job Title / Role</label>
+          <input type="text" id="expRole" class="form-control" required placeholder="e.g. Sports Teacher">
+        </div>
+        <div class="form-group">
+          <label>Duration / School</label>
+          <input type="text" id="expDuration" class="form-control" required placeholder="e.g. 3 Years | Govt. School">
+        </div>
+        <div class="form-group">
+          <label>Description</label>
+          <textarea id="expDescription" class="form-control" rows="3" required></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary">
+          <i class='bx bx-check-circle'></i> Save Timeline Role
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast Notification element -->
+  <div id="toast" class="toast"></div>
+
+  <script>
+    // State Store
+    let authData = { token: null, timestamp: null };
+    let siteContent = {};
+    let blogPosts = [];
+    let instaPosts = [];
+
+    const API_ENDPOINT = '/.netlify/functions/save-content';
+    const ALT_API_ENDPOINT = '/api/save-content';
+
+    // Init on load
+    document.addEventListener('DOMContentLoaded', () => {
+      const savedAuth = localStorage.getItem('cms_auth');
+      if (savedAuth) {
+        try {
+          authData = JSON.parse(savedAuth);
+          showDashboard();
+          loadAllData();
+        } catch(e) {
+          localStorage.removeItem('cms_auth');
+        }
+      }
+    });
+
+    // ------------------------------------
+    // AUTH LOGIC
+    // ------------------------------------
+    async function handleLogin(e) {
+      e.preventDefault();
+      const pin = document.getElementById('pinInput').value;
+      const btn = document.getElementById('btnLogin');
+      btn.innerHTML = `<span class="spinner"></span> Verifying...`;
+      btn.disabled = true;
+
+      try {
+        const res = await callBackend({ action: 'login', pin });
+        if (res.success) {
+          authData = { token: res.token, timestamp: res.timestamp };
+          localStorage.setItem('cms_auth', JSON.stringify(authData));
+          showToast('Welcome back! Logged in successfully.', 'success');
+          showDashboard();
+          loadAllData();
+        } else {
+          showToast(res.error || 'Incorrect PIN', 'error');
+        }
+      } catch (err) {
+        showToast('Login failed: ' + err.message, 'error');
+      } finally {
+        btn.innerHTML = `<i class='bx bx-key'></i> Unlock Admin Panel`;
+        btn.disabled = false;
+      }
+    }
+
+    function handleLogout() {
+      authData = { token: null, timestamp: null };
+      localStorage.removeItem('cms_auth');
+      document.getElementById('dashboardView').classList.add('hidden');
+      document.getElementById('btnLogout').classList.add('hidden');
+      document.getElementById('authView').classList.remove('hidden');
+      showToast('Logged out.', 'success');
+    }
+
+    function showDashboard() {
+      document.getElementById('authView').classList.add('hidden');
+      document.getElementById('dashboardView').classList.remove('hidden');
+      document.getElementById('btnLogout').classList.remove('hidden');
+    }
+
+    // ------------------------------------
+    // API CALL WRAPPER
+    // ------------------------------------
+    async function callBackend(payload) {
+      let endpoint = API_ENDPOINT;
+      let res;
+      try {
+        res = await fetch(endpoint, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+        if (res.status === 404) {
+          endpoint = ALT_API_ENDPOINT;
+          res = await fetch(endpoint, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload)
+          });
+        }
+      } catch(e) {
+        endpoint = ALT_API_ENDPOINT;
+        res = await fetch(endpoint, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+      }
+
+      const data = await res.json();
+      if (!res.ok) {
+        throw new Error(data.error || `HTTP ${res.status}`);
+      }
+      return data;
+    }
+
+    // ------------------------------------
+    // DATA LOADING
+    // ------------------------------------
+    async function loadAllData() {
+      try {
+        const [blogRes, instaRes, contentRes] = await Promise.all([
+          fetch('../data/blog-posts.json').then(r => r.json()).catch(() => []),
+          fetch('../data/instagram-posts.json').then(r => r.json()).catch(() => []),
+          fetch('../data/site-content.json').then(r => r.json()).catch(() => ({}))
+        ]);
+
+        blogPosts = Array.isArray(blogRes) ? blogRes : (blogRes.posts || []);
+        instaPosts = Array.isArray(instaRes) ? instaRes : [];
+        siteContent = contentRes || {};
+
+        renderBlogList();
+        renderInstaList();
+        renderExpList();
+        populateSiteInfoForm();
+      } catch(err) {
+        showToast('Error loading current site data.', 'error');
+      }
+    }
+
+    // ------------------------------------
+    // TAB NAVIGATION
+    // ------------------------------------
+    function switchTab(tabId) {
+      document.querySelectorAll('.tab-item').forEach(el => {
+        el.classList.toggle('active', el.dataset.tab === tabId);
+      });
+      document.querySelectorAll('.tab-content').forEach(el => {
+        el.classList.toggle('hidden', el.id !== tabId);
+      });
+    }
+
+    // ------------------------------------
+    // 1. BLOG POSTS ADMIN
+    // ------------------------------------
+    function renderBlogList() {
+      const container = document.getElementById('blogList');
+      if (blogPosts.length === 0) {
+        container.innerHTML = `<p style="color:var(--color-muted); text-align:center; padding: 2rem;">No blog posts yet.</p>`;
+        return;
+      }
+
+      container.innerHTML = blogPosts.map(post => `
+        <div class="item-card">
+          <div class="item-card-header">
+            <div>
+              <div class="item-card-title">${escapeHtml(post.title)}</div>
+              <small style="color: var(--color-muted);">${escapeHtml(post.category)} | ${post.date}</small>
+            </div>
+            <div class="item-card-actions">
+              <button class="btn-icon" onclick="editBlog('${post.id}')" title="Edit"><i class='bx bx-edit-alt'></i></button>
+              <button class="btn-icon delete" onclick="deleteBlog('${post.id}')" title="Delete"><i class='bx bx-trash'></i></button>
+            </div>
+          </div>
+          <div class="item-card-desc">${escapeHtml(post.excerpt)}</div>
+        </div>
+      `).join('');
+    }
+
+    function openBlogModal(post = null) {
+      document.getElementById('blogId').value = post ? post.id : '';
+      document.getElementById('blogTitle').value = post ? post.title : '';
+      document.getElementById('blogCategory').value = post ? post.category : 'Yoga & Mindfulness';
+      document.getElementById('blogDate').value = post ? post.date : new Date().toISOString().split('T')[0];
+      document.getElementById('blogImageUrl').value = post ? (post.imageUrl || post.image || '') : '';
+      document.getElementById('blogExcerpt').value = post ? post.excerpt : '';
+      document.getElementById('blogBody').value = post ? (post.body || '') : '';
+      document.getElementById('blogPhotoPreview').style.display = 'none';
+      document.getElementById('blogPhotoBase64').value = '';
+      
+      document.getElementById('blogModalTitle').textContent = post ? 'Edit Blog Post' : 'Add Blog Post';
+      document.getElementById('blogModal').classList.add('active');
+    }
+
+    function closeBlogModal() {
+      document.getElementById('blogModal').classList.remove('active');
+    }
+
+    function editBlog(id) {
+      const post = blogPosts.find(p => p.id === id);
+      if (post) openBlogModal(post);
+    }
+
+    async function deleteBlog(id) {
+      if (!confirm('Are you sure you want to delete this blog post?')) return;
+      blogPosts = blogPosts.filter(p => p.id !== id);
+      await saveJsonFile('data/blog-posts.json', blogPosts, 'Delete blog post');
+      renderBlogList();
+    }
+
+    async function handleSaveBlog(e) {
+      e.preventDefault();
+      const id = document.getElementById('blogId').value || 'post-' + Date.now();
+      const title = document.getElementById('blogTitle').value;
+      const category = document.getElementById('blogCategory').value;
+      const date = document.getElementById('blogDate').value;
+      let imageUrl = document.getElementById('blogImageUrl').value;
+      const photoBase64 = document.getElementById('blogPhotoBase64').value;
+      const excerpt = document.getElementById('blogExcerpt').value;
+      const body = document.getElementById('blogBody').value;
+
+      // Handle photo upload if file picked from phone
+      if (photoBase64) {
+        const photoFilename = `blog-${Date.now()}.jpg`;
+        showToast('Uploading photo to GitHub...', 'info');
+        const uploadRes = await callBackend({
+          action: 'upload_photo',
+          token: authData.token,
+          timestamp: authData.timestamp,
+          filename: photoFilename,
+          contentBase64: photoBase64
+        });
+        if (uploadRes.success) {
+          imageUrl = uploadRes.imageUrl;
+        }
+      }
+
+      const postObj = {
+        id,
+        title,
+        slug: title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, ''),
+        category,
+        date,
+        imageUrl: imageUrl || 'Photos/pravin-profile.png',
+        excerpt,
+        body,
+        published: true
+      };
+
+      const existingIndex = blogPosts.findIndex(p => p.id === id);
+      if (existingIndex >= 0) {
+        blogPosts[existingIndex] = postObj;
+      } else {
+        blogPosts.unshift(postObj);
+      }
+
+      closeBlogModal();
+      await saveJsonFile('data/blog-posts.json', blogPosts, `Save blog post: ${title}`);
+      renderBlogList();
+    }
+
+    // ------------------------------------
+    // 2. INSTAGRAM / GALLERY ADMIN
+    // ------------------------------------
+    function renderInstaList() {
+      const container = document.getElementById('instaList');
+      if (instaPosts.length === 0) {
+        container.innerHTML = `<p style="color:var(--color-muted); text-align:center; padding: 2rem;">No gallery photos yet.</p>`;
+        return;
+      }
+
+      container.innerHTML = instaPosts.map(post => `
+        <div class="item-card">
+          ${post.imageUrl ? `<img src="../${post.imageUrl}" class="item-card-img" onerror="this.src='${post.imageUrl}'">` : ''}
+          <div class="item-card-header">
+            <div>
+              <div class="item-card-desc" style="color:var(--color-text); font-weight:500;">${escapeHtml(post.caption)}</div>
+              <small style="color: var(--color-muted);"><i class='bx bx-calendar'></i> ${post.date}</small>
+            </div>
+            <div class="item-card-actions">
+              <button class="btn-icon delete" onclick="deleteInsta('${post.id}')" title="Delete"><i class='bx bx-trash'></i></button>
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function openInstaModal() {
+      document.getElementById('instaId').value = '';
+      document.getElementById('instaCaption').value = '';
+      document.getElementById('instaDate').value = new Date().toISOString().split('T')[0];
+      document.getElementById('instaImageUrl').value = '';
+      document.getElementById('instaPhotoPreview').style.display = 'none';
+      document.getElementById('instaPhotoBase64').value = '';
+      document.getElementById('instaModal').classList.add('active');
+    }
+
+    function closeInstaModal() {
+      document.getElementById('instaModal').classList.remove('active');
+    }
+
+    async function deleteInsta(id) {
+      if (!confirm('Are you sure you want to delete this photo update?')) return;
+      instaPosts = instaPosts.filter(p => p.id !== id);
+      await saveJsonFile('data/instagram-posts.json', instaPosts, 'Delete gallery photo');
+      renderInstaList();
+    }
+
+    async function handleSaveInsta(e) {
+      e.preventDefault();
+      const id = 'insta-' + Date.now();
+      const caption = document.getElementById('instaCaption').value;
+      const date = document.getElementById('instaDate').value;
+      let imageUrl = document.getElementById('instaImageUrl').value;
+      const photoBase64 = document.getElementById('instaPhotoBase64').value;
+
+      if (!imageUrl && !photoBase64) {
+        showToast('Please select a photo from your phone!', 'error');
+        return;
+      }
+
+      if (photoBase64) {
+        const photoFilename = `gallery-${Date.now()}.jpg`;
+        showToast('Uploading photo...', 'info');
+        const uploadRes = await callBackend({
+          action: 'upload_photo',
+          token: authData.token,
+          timestamp: authData.timestamp,
+          filename: photoFilename,
+          contentBase64: photoBase64
+        });
+        if (uploadRes.success) {
+          imageUrl = uploadRes.imageUrl;
+        }
+      }
+
+      const postObj = { id, imageUrl, caption, date };
+      instaPosts.unshift(postObj);
+
+      closeInstaModal();
+      await saveJsonFile('data/instagram-posts.json', instaPosts, 'Add gallery update');
+      renderInstaList();
+    }
+
+    // ------------------------------------
+    // 3. EXPERIENCE ADMIN
+    // ------------------------------------
+    function renderExpList() {
+      const container = document.getElementById('experienceList');
+      const exps = siteContent.experience || [];
+      if (exps.length === 0) {
+        container.innerHTML = `<p style="color:var(--color-muted); text-align:center; padding: 2rem;">No timeline items.</p>`;
+        return;
+      }
+
+      container.innerHTML = exps.map(item => `
+        <div class="item-card">
+          <div class="item-card-header">
+            <div>
+              <div class="item-card-title">${escapeHtml(item.role)}</div>
+              <small style="color: var(--color-muted);">${escapeHtml(item.duration)}</small>
+            </div>
+            <div class="item-card-actions">
+              <button class="btn-icon delete" onclick="deleteExp('${item.id}')" title="Delete"><i class='bx bx-trash'></i></button>
+            </div>
+          </div>
+          <div class="item-card-desc">${escapeHtml(item.description)}</div>
+        </div>
+      `).join('');
+    }
+
+    function openExpModal() {
+      document.getElementById('expId').value = '';
+      document.getElementById('expRole').value = '';
+      document.getElementById('expDuration').value = '';
+      document.getElementById('expDescription').value = '';
+      document.getElementById('expModal').classList.add('active');
+    }
+
+    function closeExpModal() {
+      document.getElementById('expModal').classList.remove('active');
+    }
+
+    async function deleteExp(id) {
+      if (!confirm('Delete this role?')) return;
+      siteContent.experience = (siteContent.experience || []).filter(e => e.id !== id);
+      await saveJsonFile('data/site-content.json', siteContent, 'Delete experience role');
+      renderExpList();
+    }
+
+    async function handleSaveExp(e) {
+      e.preventDefault();
+      const id = 'exp-' + Date.now();
+      const role = document.getElementById('expRole').value;
+      const duration = document.getElementById('expDuration').value;
+      const description = document.getElementById('expDescription').value;
+
+      if (!siteContent.experience) siteContent.experience = [];
+      siteContent.experience.push({ id, role, duration, description });
+
+      closeExpModal();
+      await saveJsonFile('data/site-content.json', siteContent, `Add experience: ${role}`);
+      renderExpList();
+    }
+
+    // ------------------------------------
+    // 4. SITE INFO FORM
+    // ------------------------------------
+    function populateSiteInfoForm() {
+      const h = siteContent.hero || {};
+      const a = siteContent.about || {};
+      const c = siteContent.contact || {};
+
+      document.getElementById('heroBadgeInput').value = h.badge || '';
+      document.getElementById('headlinePrefixInput').value = h.headlinePrefix || '';
+      document.getElementById('headlineAccentInput').value = h.headlineAccent || '';
+      document.getElementById('headlineSuffixInput').value = h.headlineSuffix || '';
+      document.getElementById('subHeadlineInput').value = h.subHeadline || '';
+
+      document.getElementById('careerObjInput').value = a.careerObjective || '';
+      document.getElementById('bornInput').value = a.born || '';
+      document.getElementById('basedInInput').value = a.basedIn || '';
+      document.getElementById('interestsInput').value = a.interests || '';
+
+      document.getElementById('emailInput').value = c.email || '';
+      document.getElementById('phoneInput').value = c.phone || '';
+      document.getElementById('ytUrlInput').value = c.youtubeUrl || '';
+      document.getElementById('addressInput').value = c.address || '';
+    }
+
+    async function handleSaveSiteInfo(e) {
+      e.preventDefault();
+      if (!siteContent.hero) siteContent.hero = {};
+      if (!siteContent.about) siteContent.about = {};
+      if (!siteContent.contact) siteContent.contact = {};
+
+      siteContent.hero.badge = document.getElementById('heroBadgeInput').value;
+      siteContent.hero.headlinePrefix = document.getElementById('headlinePrefixInput').value;
+      siteContent.hero.headlineAccent = document.getElementById('headlineAccentInput').value;
+      siteContent.hero.headlineSuffix = document.getElementById('headlineSuffixInput').value;
+      siteContent.hero.subHeadline = document.getElementById('subHeadlineInput').value;
+
+      siteContent.about.careerObjective = document.getElementById('careerObjInput').value;
+      siteContent.about.born = document.getElementById('bornInput').value;
+      siteContent.about.basedIn = document.getElementById('basedInInput').value;
+      siteContent.about.interests = document.getElementById('interestsInput').value;
+
+      siteContent.contact.email = document.getElementById('emailInput').value;
+      siteContent.contact.phone = document.getElementById('phoneInput').value;
+      siteContent.contact.phoneRaw = document.getElementById('phoneInput').value.replace(/[^0-9+]/g, '');
+      siteContent.contact.youtubeUrl = document.getElementById('ytUrlInput').value;
+      siteContent.contact.address = document.getElementById('addressInput').value;
+
+      await saveJsonFile('data/site-content.json', siteContent, 'Update site text & info');
+    }
+
+    // ------------------------------------
+    // COMMON SAVE TO GITHUB
+    // ------------------------------------
+    async function saveJsonFile(filePath, dataObj, commitMsg) {
+      showToast('Saving commit to GitHub...', 'info');
+      try {
+        const res = await callBackend({
+          action: 'save_file',
+          token: authData.token,
+          timestamp: authData.timestamp,
+          filePath: filePath,
+          content: JSON.stringify(dataObj, null, 2),
+          commitMessage: commitMsg
+        });
+
+        if (res.success) {
+          showToast('✅ Saved! Changes will be live on site in 1-2 minutes.', 'success');
+        } else {
+          showToast(res.error || 'Failed to save', 'error');
+        }
+      } catch(err) {
+        showToast('Save failed: ' + err.message, 'error');
+      }
+    }
+
+    // ------------------------------------
+    // UTILS & IMAGE PREVIEW
+    // ------------------------------------
+    function previewImage(input, imgId, base64Id) {
+      if (input.files && input.files[0]) {
+        const reader = new FileReader();
+        reader.onload = function(e) {
+          const preview = document.getElementById(imgId);
+          preview.src = e.target.result;
+          preview.style.display = 'block';
+          document.getElementById(base64Id).value = e.target.result;
+        };
+        reader.readAsDataURL(input.files[0]);
+      }
+    }
+
+    function showToast(msg, type = 'info') {
+      const toast = document.getElementById('toast');
+      toast.textContent = msg;
+      toast.className = `toast active ${type}`;
+      setTimeout(() => {
+        toast.classList.remove('active');
+      }, 4500);
+    }
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+    }
+  </script>
 </body>
 </html>

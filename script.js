@@ -102,32 +102,23 @@ document.addEventListener('DOMContentLoaded', () => {
     ).forEach(observeReveal);
 
     /* ==========================================
-       Dynamic Blog Section
+       Dynamic Data Layer & Rendering
        ========================================== */
 
     /**
      * Builds the HTML string for a single blog card.
-     * Mirrors the exact markup that was previously hardcoded in index.html,
-     * preserving every CSS class so the design is pixel-identical.
-     *
-     * @param {Object} post - A post object from content/posts.json
-     * @returns {string} - The article element as an HTML string
      */
     function buildBlogCard(post) {
-        // Sanitise values to avoid XSS from CMS input
         const title    = escapeHtml(post.title    || '');
         const category = escapeHtml(post.category || '');
         const excerpt  = escapeHtml(post.excerpt  || '');
-        const image    = escapeHtml(post.image    || '');
-        const slug     = escapeHtml(post.slug     || '#');
-
-        // If the post has a full body we could one day link to a detail page;
-        // for now "Read Article" is a no-op anchor (same as the original site).
-        const href = post.body ? `#post-${slug}` : '#';
+        const image    = escapeHtml(post.imageUrl || post.image || '');
+        const slug     = escapeHtml(post.slug     || post.id || '#');
+        const href     = post.body ? `#post-${slug}` : '#';
 
         const imgTag = image
             ? `<img src="${image}" alt="${title}" loading="lazy">`
-            : `<div style="height:200px;background:var(--bg-secondary);display:flex;align-items:center;justify-content:center;color:var(--text-secondary);font-size:0.9rem;">No image</div>`;
+            : `<div style="height:200px;background:var(--color-border);display:flex;align-items:center;justify-content:center;color:var(--color-text-muted);font-size:0.9rem;">No image</div>`;
 
         return `
             <article class="blog-card">
@@ -144,81 +135,222 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     /**
-     * Renders posts into #blog-grid.
-     * Only published posts are shown. Posts are sorted newest-first by date.
-     *
-     * @param {Array} posts - Array of post objects
+     * Builds the HTML string for a single Instagram photo card.
      */
-    function renderPosts(posts) {
+    function buildInstaCard(post) {
+        const imageUrl = escapeHtml(post.imageUrl || '');
+        const caption  = escapeHtml(post.caption  || '');
+        const date     = escapeHtml(post.date     || '');
+
+        const imgTag = imageUrl
+            ? `<img src="${imageUrl}" alt="Instagram post" loading="lazy">`
+            : `<div style="height:100%;display:flex;align-items:center;justify-content:center;color:var(--color-text-muted);">No Photo</div>`;
+
+        return `
+            <article class="insta-card">
+                <div class="insta-img-wrapper">
+                    ${imgTag}
+                    <span class="insta-badge"><i class='bx bxl-instagram'></i> Post</span>
+                </div>
+                <div class="insta-content">
+                    <p class="insta-caption">${caption}</p>
+                    ${date ? `<span class="insta-date"><i class='bx bx-calendar'></i> ${date}</span>` : ''}
+                </div>
+            </article>`;
+    }
+
+    /**
+     * Renders Blog Posts into #blog-grid.
+     */
+    function renderBlogPosts(posts) {
         const grid = document.getElementById('blog-grid');
         if (!grid) return;
 
-        const published = posts
-            .filter(p => p.published !== false)           // hide drafted posts
-            .sort((a, b) => new Date(b.date) - new Date(a.date)); // newest first
+        const published = (posts || [])
+            .filter(p => p.published !== false)
+            .sort((a, b) => new Date(b.date || 0) - new Date(a.date || 0));
 
         if (published.length === 0) {
-            grid.innerHTML = '<p style="text-align:center;color:var(--text-secondary);">No posts yet.</p>';
+            grid.innerHTML = '<p style="text-align:center;color:var(--color-text-muted);grid-column: 1/-1;">No articles published yet.</p>';
             return;
         }
 
         grid.innerHTML = published.map(buildBlogCard).join('');
-
-        // Wire up scroll-reveal for the freshly injected cards
         grid.querySelectorAll('.blog-card').forEach(observeReveal);
     }
 
     /**
-     * Fallback data — matches the posts originally hardcoded in index.html.
-     * Used when content/posts.json cannot be fetched (e.g. local file:// open
-     * without a server, or the file is missing after a fresh clone).
+     * Renders Instagram Posts into #insta-grid.
      */
-    const FALLBACK_POSTS = [
-        {
-            title:     "The Importance of Daily Yoga for Student Focus",
-            slug:      "daily-yoga-student-focus",
-            category:  "Yoga & Mindfulness",
-            date:      "2026-01-15",
-            image:     "https://images.unsplash.com/photo-1599901860904-17e6ed7083a0?q=80&w=800&auto=format&fit=crop",
-            excerpt:   "Discover how a short morning yoga routine can significantly enhance concentration and reduce anxiety among students.",
-            published: true
-        },
-        {
-            title:     "Volleyball Strategies: Building Team Cohesion",
-            slug:      "volleyball-team-cohesion",
-            category:  "Sports Strategy",
-            date:      "2026-02-10",
-            image:     "https://images.unsplash.com/photo-1612872087720-bb876e2e67d1?q=80&w=800&auto=format&fit=crop",
-            excerpt:   "Explore effective drills and psychological approaches to foster strong teamwork and communication on the volleyball court.",
-            published: true
-        },
-        {
-            title:     "Integrating Physical Education into Everyday Elementary Learning",
-            slug:      "physical-education-elementary",
-            category:  "Education",
-            date:      "2026-03-05",
-            image:     "https://images.unsplash.com/photo-1427504494785-3a9ca7044f45?q=80&w=800&auto=format&fit=crop",
-            excerpt:   "Actionable tips for elementary teachers to incorporate movement breaks and active learning into standard curriculum.",
-            published: true
-        }
-    ];
+    function renderInstaPosts(posts) {
+        const grid = document.getElementById('insta-grid');
+        if (!grid) return;
 
-    // Fetch posts.json; fall back gracefully if unavailable
-    fetch('/content/posts.json')
-        .then(res => {
-            if (!res.ok) throw new Error(`HTTP ${res.status}`);
-            return res.json();
-        })
-        .then(data => {
-            // The JSON structure matches config.yml: { "posts": [...] }
-            const posts = Array.isArray(data.posts) ? data.posts : [];
-            renderPosts(posts.length > 0 ? posts : FALLBACK_POSTS);
-        })
+        const sorted = (posts || [])
+            .sort((a, b) => new Date(b.date || 0) - new Date(a.date || 0));
+
+        if (sorted.length === 0) {
+            grid.innerHTML = '<p style="text-align:center;color:var(--color-text-muted);grid-column: 1/-1;">No updates posted yet.</p>';
+            return;
+        }
+
+        grid.innerHTML = sorted.map(buildInstaCard).join('');
+        grid.querySelectorAll('.insta-card').forEach(observeReveal);
+    }
+
+    /**
+     * Hydrates Site Content (Hero, About, Experience, Education, Skills, Contact).
+     */
+    function renderSiteContent(content) {
+        if (!content) return;
+
+        // Hero
+        if (content.hero) {
+            const h = content.hero;
+            if (h.badge) setText('hero-badge', h.badge);
+            if (h.headlinePrefix || h.headlineAccent || h.headlineSuffix) {
+                const el = document.getElementById('hero-headline');
+                if (el) {
+                    el.innerHTML = `${escapeHtml(h.headlinePrefix || '')}<span class="headline-accent">${escapeHtml(h.headlineAccent || '')}</span>${escapeHtml(h.headlineSuffix || '')}`;
+                }
+            }
+            if (h.subHeadline) setText('hero-subheadline', h.subHeadline);
+            if (h.profileImage) {
+                const img = document.getElementById('hero-img');
+                if (img) img.src = h.profileImage;
+            }
+        }
+
+        // About
+        if (content.about) {
+            const a = content.about;
+            if (a.careerObjective) setText('about-career-obj', a.careerObjective);
+            if (a.born) setText('about-born', a.born);
+            if (a.basedIn) setText('about-based-in', a.basedIn);
+            if (a.interests) setText('about-interests', a.interests);
+        }
+
+        // Experience
+        if (Array.isArray(content.experience) && content.experience.length > 0) {
+            const expContainer = document.getElementById('experience-timeline');
+            if (expContainer) {
+                expContainer.innerHTML = content.experience.map(item => `
+                    <div class="timeline-item">
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-content">
+                            <div class="timeline-header">
+                                <h3>${escapeHtml(item.role || '')}</h3>
+                                <span class="duration">${escapeHtml(item.duration || '')}</span>
+                            </div>
+                            <p>${escapeHtml(item.description || '')}</p>
+                        </div>
+                    </div>
+                `).join('');
+                expContainer.querySelectorAll('.timeline-item').forEach(observeReveal);
+            }
+        }
+
+        // Education
+        if (Array.isArray(content.education) && content.education.length > 0) {
+            const eduContainer = document.getElementById('education-grid');
+            if (eduContainer) {
+                eduContainer.innerHTML = content.education.map(item => `
+                    <div class="edu-card">
+                        <i class='${escapeHtml(item.icon || 'bx bxs-graduation')}'></i>
+                        <h4>${escapeHtml(item.title || '')}</h4>
+                        <p>${escapeHtml(item.details || '')}</p>
+                        <span class="school">${escapeHtml(item.institutionOrYear || '')}</span>
+                    </div>
+                `).join('');
+                eduContainer.querySelectorAll('.edu-card').forEach(observeReveal);
+            }
+        }
+
+        // Skills
+        if (Array.isArray(content.skills) && content.skills.length > 0) {
+            const skillsContainer = document.getElementById('skills-container');
+            if (skillsContainer) {
+                skillsContainer.innerHTML = content.skills.map((group, idx) => `
+                    <div class="skill-group ${idx > 0 ? 'mt-2' : ''}">
+                        <h4>${escapeHtml(group.category || '')}</h4>
+                        <div class="tags">
+                            ${(group.tags || []).map(t => `<span class="tag">${escapeHtml(t)}</span>`).join('')}
+                        </div>
+                    </div>
+                `).join('');
+                skillsContainer.querySelectorAll('.skill-group').forEach(observeReveal);
+            }
+        }
+
+        // Contact
+        if (content.contact) {
+            const c = content.contact;
+            if (c.footerDesc) setText('contact-footer-desc', c.footerDesc);
+            if (c.email) {
+                const el = document.getElementById('contact-email');
+                if (el) {
+                    el.textContent = c.email;
+                    el.href = `mailto:${c.email}`;
+                }
+            }
+            if (c.phone) {
+                const el = document.getElementById('contact-phone');
+                if (el) {
+                    el.textContent = c.phone;
+                    el.href = `tel:${c.phoneRaw || c.phone}`;
+                }
+            }
+            if (c.address) {
+                const el = document.getElementById('contact-address');
+                if (el) el.innerHTML = escapeHtml(c.address).replace(/\n/g, '<br>');
+            }
+            if (c.youtubeUrl) {
+                const ytLinks = [
+                    document.getElementById('nav-yt-link'),
+                    document.getElementById('hero-yt-btn'),
+                    document.getElementById('hero-yt-icon'),
+                    document.getElementById('footer-yt-sub')
+                ];
+                ytLinks.forEach(link => {
+                    if (link) link.href = c.youtubeUrl;
+                });
+                const ytHandle = document.getElementById('contact-yt-link');
+                if (ytHandle) {
+                    ytHandle.href = c.youtubeUrl;
+                    if (c.youtubeHandle) ytHandle.textContent = c.youtubeHandle;
+                }
+            }
+        }
+    }
+
+    function setText(id, text) {
+        const el = document.getElementById(id);
+        if (el) el.textContent = text;
+    }
+
+    /* ==========================================
+       Fetch Data Files
+       ========================================== */
+    fetch('data/blog-posts.json')
+        .then(res => res.ok ? res.json() : Promise.reject(res))
+        .then(data => renderBlogPosts(Array.isArray(data) ? data : data.posts))
         .catch(() => {
-            // Network error or missing file — silently use fallback so the
-            // site still looks correct when opened locally without a server.
-            renderPosts(FALLBACK_POSTS);
+            // Try content/posts.json fallback
+            fetch('content/posts.json')
+                .then(res => res.json())
+                .then(data => renderBlogPosts(data.posts || []))
+                .catch(() => {});
         });
+
+    fetch('data/instagram-posts.json')
+        .then(res => res.ok ? res.json() : Promise.reject(res))
+        .then(data => renderInstaPosts(data))
+        .catch(() => {});
+
+    fetch('data/site-content.json')
+        .then(res => res.ok ? res.json() : Promise.reject(res))
+        .then(data => renderSiteContent(data))
+        .catch(() => {});
 
     /* ==========================================
        Utility: HTML escaping
@@ -232,3 +364,4 @@ document.addEventListener('DOMContentLoaded', () => {
             .replace(/'/g, '&#039;');
     }
 });
+

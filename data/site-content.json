@@ -1,0 +1,116 @@
+{
+  "hero": {
+    "badge": "Physical Education & Yoga",
+    "headlinePrefix": "Empowering ",
+    "headlineAccent": "Minds & Bodies",
+    "headlineSuffix": " Through Sports and Education.",
+    "subHeadline": "Hi, I am Pravin Kumar Dahiya — A dedicated Physical Education Teacher, Yoga Instructor, and Educator.",
+    "profileImage": "Photos/pravin-profile.png",
+    "profileImageAlt": "Pravin Kumar Dahiya"
+  },
+  "about": {
+    "careerObjective": "Adept and committed educator with extensive experience in physical education, sports coaching, and classroom instruction. Dedicated to creating an engaging, disciplined atmosphere conducive to student learning while ensuring comprehensive physical and academic development.",
+    "born": "May 1, 1982",
+    "basedIn": "Satna, M.P.",
+    "interests": "Reading, Sport training, Yoga training, Cricket"
+  },
+  "experience": [
+    {
+      "id": "exp-1",
+      "role": "Yoga and Sports Teacher",
+      "duration": "3 Years",
+      "description": "Instructed students in physical education, organized sporting events, and conducted daily yoga sessions for mental/physical well-being."
+    },
+    {
+      "id": "exp-2",
+      "role": "Sports Teacher",
+      "duration": "Three Years",
+      "description": "Coached students in various sports, specializing in volleyball and general athletics. Focused on skill development and teamwork."
+    },
+    {
+      "id": "exp-3",
+      "role": "Guest Teacher - Elementary",
+      "duration": "1 Year | Govt. School, Badhoura",
+      "description": "Provided classroom supervision, delivered curriculum, and supported foundational learning for elementary students."
+    }
+  ],
+  "education": [
+    {
+      "id": "edu-1",
+      "icon": "bx bxs-graduation",
+      "title": "MP TET (2nd Grade)",
+      "details": "Hindi Literature - Scored 100/150",
+      "institutionOrYear": "2018"
+    },
+    {
+      "id": "edu-2",
+      "icon": "bx bx-medal",
+      "title": "DP.Ed",
+      "details": "Diploma in Physical Education (First Div)",
+      "institutionOrYear": "Govt. Physical College, Shivpuri"
+    },
+    {
+      "id": "edu-3",
+      "icon": "bx bx-book",
+      "title": "B.A.",
+      "details": "Second Division",
+      "institutionOrYear": "APS University (1999–2002)"
+    },
+    {
+      "id": "edu-4",
+      "icon": "bx bx-building-house",
+      "title": "12th & 10th",
+      "details": "Art in Basic Education",
+      "institutionOrYear": "MP Board, Bhopal"
+    },
+    {
+      "id": "edu-5",
+      "icon": "bx bxs-certification",
+      "title": "C.T.E.T",
+      "details": "Central Teacher Eligibility Test",
+      "institutionOrYear": "Grade - 3"
+    }
+  ],
+  "skills": [
+    {
+      "id": "skill-1",
+      "category": "Athletics & Yoga",
+      "tags": [
+        "Volleyball Specialist",
+        "School Games Coordinator",
+        "Yoga Instructor",
+        "Physical Training",
+        "All School Games Instructor"
+      ]
+    },
+    {
+      "id": "skill-2",
+      "category": "Technical & Administrative",
+      "tags": [
+        "ITI (Electrician)",
+        "PGDCA",
+        "English Typing",
+        "Hindi Typing",
+        "Content Creator"
+      ]
+    },
+    {
+      "id": "skill-3",
+      "category": "Languages",
+      "tags": [
+        "Hindi (Native)",
+        "Bagheli (Native)",
+        "English"
+      ]
+    }
+  ],
+  "contact": {
+    "youtubeUrl": "https://www.youtube.com/@pravindahiya5",
+    "youtubeHandle": "@pravindahiya5",
+    "email": "pravinsajjanpur@gmail.com",
+    "phone": "+91 8871195005",
+    "phoneRaw": "+918871195005",
+    "address": "Village - Atarahara, Post - Richhahari, Tehsil - Rampur Baghelan, District - Satna (M.P.) - 485111",
+    "footerDesc": "Interested in collaborating or have a question about my classes? Feel free to reach out."
+  }
+}
