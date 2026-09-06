@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>Site Admin | Pravin Kumar Dahiya</title>
+  <title>Mobile Admin | Pravin Kumar Dahiya</title>
   
   <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -26,6 +26,7 @@
       --color-success: #2E7D32;
       --radius-sm: 8px;
       --radius-md: 14px;
+      --radius-full: 9999px;
       --font-heading: 'Fraunces', serif;
       --font-body: 'Inter', sans-serif;
     }
@@ -43,7 +44,7 @@
     header.admin-header {
       background: var(--color-primary);
       color: #FFFFFF;
-      padding: 1rem 1.25rem;
+      padding: 0.85rem 1.25rem;
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -51,28 +52,87 @@
       top: 0;
       z-index: 100;
       box-shadow: 0 2px 10px rgba(0,0,0,0.15);
+      flex-wrap: wrap;
+      gap: 0.5rem;
     }
 
     .admin-header h1 {
       font-family: var(--font-heading);
-      font-size: 1.25rem;
+      font-size: 1.15rem;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .header-actions {
       display: flex;
       align-items: center;
       gap: 0.5rem;
     }
 
-    .btn-logout {
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.25rem 0.65rem;
+      border-radius: var(--radius-full);
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      transition: all 0.2s ease;
+    }
+
+    .status-badge .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      display: inline-block;
+    }
+
+    .status-badge.connected {
+      background: rgba(46, 125, 50, 0.25);
+      color: #7ced84;
+      border: 1px solid rgba(124, 237, 132, 0.4);
+    }
+    .status-badge.connected .dot { background: #4caf50; box-shadow: 0 0 6px #4caf50; }
+
+    .status-badge.error {
+      background: rgba(217, 83, 79, 0.3);
+      color: #ffb4b0;
+      border: 1px solid rgba(255, 180, 176, 0.4);
+      cursor: pointer;
+    }
+    .status-badge.error .dot { background: #ff5252; box-shadow: 0 0 6px #ff5252; }
+
+    .status-badge.checking {
+      background: rgba(255, 255, 255, 0.15);
+      color: #f0f0f0;
+    }
+    .status-badge.checking .dot {
+      background: #ffca28;
+      animation: pulse 1s infinite alternate;
+    }
+
+    @keyframes pulse {
+      from { opacity: 0.4; }
+      to { opacity: 1; }
+    }
+
+    .btn-header-link {
       background: rgba(255,255,255,0.15);
       border: none;
       color: #FFFFFF;
-      padding: 0.4rem 0.8rem;
+      padding: 0.4rem 0.75rem;
       border-radius: var(--radius-sm);
-      font-size: 0.85rem;
-      cursor: pointer;
-      display: flex;
+      font-size: 0.8rem;
+      text-decoration: none;
+      display: inline-flex;
       align-items: center;
       gap: 0.3rem;
+      cursor: pointer;
+      transition: background 0.2s;
     }
+    .btn-header-link:hover { background: rgba(255,255,255,0.25); }
 
     /* Auth Screen */
     .auth-container {
@@ -163,6 +223,11 @@
       background: #B3542E;
     }
 
+    .btn-primary:disabled {
+      opacity: 0.65;
+      cursor: not-allowed;
+    }
+
     .btn-secondary {
       background: #EFEFEF;
       color: var(--color-text);
@@ -186,10 +251,10 @@
 
     .tab-item {
       flex: 1;
-      min-width: 90px;
+      min-width: 80px;
       padding: 0.85rem 0.5rem;
       text-align: center;
-      font-size: 0.85rem;
+      font-size: 0.82rem;
       font-weight: 600;
       color: var(--color-muted);
       border-bottom: 3px solid transparent;
@@ -199,6 +264,7 @@
       flex-direction: column;
       align-items: center;
       gap: 0.2rem;
+      user-select: none;
     }
 
     .tab-item i { font-size: 1.3rem; }
@@ -241,6 +307,22 @@
       gap: 0.3rem;
       font-weight: 600;
     }
+
+    /* Status Alert Banner */
+    .setup-alert {
+      background: #FFF3CD;
+      border: 1px solid #FFE69C;
+      color: #856404;
+      padding: 0.9rem 1rem;
+      border-radius: var(--radius-sm);
+      margin-bottom: 1.25rem;
+      font-size: 0.85rem;
+      line-height: 1.4;
+      display: flex;
+      align-items: flex-start;
+      gap: 0.6rem;
+    }
+    .setup-alert i { font-size: 1.3rem; flex-shrink: 0; margin-top: 1px; }
 
     /* Item Card Lists */
     .item-card {
@@ -360,15 +442,18 @@
     .photo-picker {
       border: 2px dashed var(--color-border);
       border-radius: var(--radius-sm);
-      padding: 1.5rem;
+      padding: 1.25rem;
       text-align: center;
       background: #FAF8F5;
       cursor: pointer;
-      margin-bottom: 1rem;
+      margin-bottom: 0.75rem;
       position: relative;
+      transition: border-color 0.2s;
     }
 
-    .photo-picker i { font-size: 2.5rem; color: var(--color-primary); margin-bottom: 0.5rem; }
+    .photo-picker:hover { border-color: var(--color-primary); }
+
+    .photo-picker i { font-size: 2.2rem; color: var(--color-primary); margin-bottom: 0.3rem; display: block; }
 
     .photo-picker input[type="file"] {
       position: absolute;
@@ -377,13 +462,34 @@
       cursor: pointer;
     }
 
-    .photo-preview {
-      width: 100%;
-      max-height: 200px;
-      object-fit: cover;
-      border-radius: var(--radius-sm);
+    .photo-preview-wrap {
+      position: relative;
       margin-top: 0.5rem;
       display: none;
+    }
+
+    .photo-preview {
+      width: 100%;
+      max-height: 220px;
+      object-fit: cover;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--color-border);
+    }
+
+    .btn-clear-photo {
+      position: absolute;
+      top: 8px;
+      right: 8px;
+      background: rgba(0,0,0,0.65);
+      color: #FFFFFF;
+      border: none;
+      padding: 0.3rem 0.6rem;
+      border-radius: var(--radius-sm);
+      font-size: 0.75rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 0.25rem;
     }
 
     /* Toast Notification */
@@ -397,7 +503,7 @@
       padding: 0.85rem 1.25rem;
       border-radius: var(--radius-full);
       box-shadow: 0 6px 20px rgba(0,0,0,0.2);
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       font-weight: 500;
       z-index: 300;
       transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
@@ -406,21 +512,25 @@
       gap: 0.6rem;
       max-width: 90%;
       text-align: center;
+      pointer-events: none;
     }
 
     .toast.active { transform: translateX(-50%) translateY(0); }
     .toast.success { background: var(--color-primary); }
     .toast.error { background: var(--color-danger); }
+    .toast.info { background: #2b3940; }
 
     /* Spinner */
     .spinner {
       display: inline-block;
-      width: 18px;
-      height: 18px;
-      border: 3px solid rgba(255,255,255,0.3);
+      width: 16px;
+      height: 16px;
+      border: 2.5px solid rgba(255,255,255,0.3);
       border-radius: 50%;
       border-top-color: #FFF;
       animation: spin 0.8s ease-in-out infinite;
+      vertical-align: middle;
+      margin-right: 0.3rem;
     }
 
     @keyframes spin { to { transform: rotate(360deg); } }
@@ -432,21 +542,32 @@
 
   <!-- Admin Header -->
   <header class="admin-header">
-    <h1><i class='bx bx-edit'></i> Pravin Portfolio CMS</h1>
-    <button class="btn-logout hidden" id="btnLogout" onclick="handleLogout()">
-      <i class='bx bx-log-out'></i> Logout
-    </button>
+    <div style="display: flex; align-items: center; gap: 0.6rem;">
+      <h1><i class='bx bx-edit'></i> Pravin CMS</h1>
+      <div id="statusBadge" class="status-badge checking hidden" onclick="checkGitHubStatus(true)" title="Click to test connection">
+        <span class="dot"></span>
+        <span id="statusBadgeText">Checking...</span>
+      </div>
+    </div>
+    <div class="header-actions">
+      <a href="/" target="_blank" class="btn-header-link" title="Open live portfolio website">
+        <i class='bx bx-globe'></i> View Site
+      </a>
+      <button class="btn-header-link hidden" id="btnLogout" onclick="handleLogout()">
+        <i class='bx bx-log-out'></i> Logout
+      </button>
+    </div>
   </header>
 
   <!-- Login View -->
   <div id="authView" class="auth-container">
     <i class='bx bx-lock-alt icon-lock'></i>
     <h2>Client Login</h2>
-    <p>Enter your secret PIN to edit site content directly from your phone.</p>
+    <p>Enter your secret PIN to post articles and photos directly from your phone.</p>
     <form id="loginForm" onsubmit="handleLogin(event)">
       <div class="form-group">
         <label for="pinInput">Secret PIN / Password</label>
-        <input type="password" id="pinInput" class="form-control" placeholder="Enter PIN..." required autocomplete="current-password">
+        <input type="password" id="pinInput" class="form-control" placeholder="Enter PIN (e.g. 1234)" required autocomplete="current-password" inputmode="numeric">
       </div>
       <button type="submit" class="btn btn-primary" id="btnLogin">
         <i class='bx bx-key'></i> Unlock Admin Panel
@@ -456,6 +577,15 @@
 
   <!-- Main Dashboard View -->
   <div id="dashboardView" class="hidden">
+    
+    <!-- Setup Alert Banner (shown when GITHUB_TOKEN is missing) -->
+    <div id="setupAlert" class="setup-alert hidden">
+      <i class='bx bx-error-circle'></i>
+      <div>
+        <strong>GitHub Token Missing:</strong> To save posts and photos directly from this panel, please add <code>GITHUB_TOKEN</code> in your Netlify or Vercel Environment Variables.
+      </div>
+    </div>
+
     <!-- Tabs -->
     <div class="tab-bar">
       <div class="tab-item active" data-tab="blogTab" onclick="switchTab('blogTab')">
@@ -477,8 +607,8 @@
       <!-- 1. BLOG TAB -->
       <div id="blogTab" class="tab-content">
         <div class="section-title-bar">
-          <h2>Blog Posts</h2>
-          <button class="btn-add" onclick="openBlogModal()"><i class='bx bx-plus'></i> Add Post</button>
+          <h2>Blog Articles</h2>
+          <button class="btn-add" onclick="openBlogModal()"><i class='bx bx-plus'></i> Add Article</button>
         </div>
         <div id="blogList"></div>
       </div>
@@ -486,7 +616,7 @@
       <!-- 2. INSTAGRAM / GALLERY TAB -->
       <div id="instaTab" class="tab-content hidden">
         <div class="section-title-bar">
-          <h2>Gallery Updates</h2>
+          <h2>Photo Gallery</h2>
           <button class="btn-add" onclick="openInstaModal()"><i class='bx bx-camera'></i> New Photo</button>
         </div>
         <div id="instaList"></div>
@@ -571,7 +701,7 @@
             </div>
           </div>
 
-          <button type="submit" class="btn btn-primary" style="margin-top: 1rem;">
+          <button type="submit" class="btn btn-primary" id="btnSaveSiteInfo" style="margin-top: 0.5rem;">
             <i class='bx bx-save'></i> Save Site Info Changes
           </button>
         </form>
@@ -584,13 +714,13 @@
   <div class="modal-overlay" id="blogModal">
     <div class="modal-content">
       <div class="modal-header">
-        <h3 id="blogModalTitle">Add Blog Post</h3>
+        <h3 id="blogModalTitle">Add Blog Article</h3>
         <button class="btn-close" onclick="closeBlogModal()">&times;</button>
       </div>
       <form id="blogForm" onsubmit="handleSaveBlog(event)">
         <input type="hidden" id="blogId">
         <div class="form-group">
-          <label>Title</label>
+          <label>Article Title</label>
           <input type="text" id="blogTitle" class="form-control" required placeholder="e.g. Yoga Benefits for Students">
         </div>
         <div class="form-group">
@@ -602,26 +732,32 @@
           <input type="date" id="blogDate" class="form-control" required>
         </div>
         <div class="form-group">
-          <label>Cover Photo (Choose from Phone)</label>
+          <label>Cover Photo (Choose from Phone Gallery / Camera)</label>
           <div class="photo-picker">
             <i class='bx bx-cloud-upload'></i>
-            <div>Tap to select photo from gallery</div>
-            <input type="file" accept="image/*" onchange="previewImage(this, 'blogPhotoPreview', 'blogPhotoBase64')">
+            <div><strong>Tap to choose photo from phone</strong></div>
+            <small style="color:var(--color-muted);">Auto-optimized for instant mobile upload</small>
+            <input type="file" id="blogFileInput" accept="image/*" onchange="handleImagePick(this, 'blogPhotoPreview', 'blogPhotoBase64', 'blogPhotoWrap')">
+          </div>
+          <div class="photo-preview-wrap" id="blogPhotoWrap">
+            <img id="blogPhotoPreview" class="photo-preview">
+            <button type="button" class="btn-clear-photo" onclick="clearPhotoSelection('blogFileInput', 'blogPhotoPreview', 'blogPhotoBase64', 'blogPhotoWrap')">
+              <i class='bx bx-x'></i> Remove
+            </button>
           </div>
           <input type="hidden" id="blogPhotoBase64">
           <input type="text" id="blogImageUrl" class="form-control" placeholder="or paste Image URL / path..." style="margin-top: 0.5rem;">
-          <img id="blogPhotoPreview" class="photo-preview">
         </div>
         <div class="form-group">
-          <label>Short Excerpt (Summary)</label>
-          <textarea id="blogExcerpt" class="form-control" rows="2" required></textarea>
+          <label>Short Summary / Excerpt</label>
+          <textarea id="blogExcerpt" class="form-control" rows="2" required placeholder="Brief description displayed on the blog card"></textarea>
         </div>
         <div class="form-group">
-          <label>Full Article Body Content</label>
-          <textarea id="blogBody" class="form-control" rows="5"></textarea>
+          <label>Full Article Content</label>
+          <textarea id="blogBody" class="form-control" rows="5" placeholder="Full text of the article (optional)"></textarea>
         </div>
-        <button type="submit" class="btn btn-primary">
-          <i class='bx bx-check-circle'></i> Save Blog Post
+        <button type="submit" class="btn btn-primary" id="btnSaveBlog">
+          <i class='bx bx-check-circle'></i> Save &amp; Publish Article
         </button>
       </form>
     </div>
@@ -637,25 +773,31 @@
       <form id="instaForm" onsubmit="handleSaveInsta(event)">
         <input type="hidden" id="instaId">
         <div class="form-group">
-          <label>Select Photo from Phone Camera/Gallery</label>
+          <label>Select Photo from Phone Camera / Gallery</label>
           <div class="photo-picker">
             <i class='bx bx-camera'></i>
-            <div>Tap to upload photo</div>
-            <input type="file" accept="image/*" onchange="previewImage(this, 'instaPhotoPreview', 'instaPhotoBase64')">
+            <div><strong>Tap to pick photo from phone</strong></div>
+            <small style="color:var(--color-muted);">Auto-optimized for instant mobile upload</small>
+            <input type="file" id="instaFileInput" accept="image/*" onchange="handleImagePick(this, 'instaPhotoPreview', 'instaPhotoBase64', 'instaPhotoWrap')">
+          </div>
+          <div class="photo-preview-wrap" id="instaPhotoWrap">
+            <img id="instaPhotoPreview" class="photo-preview">
+            <button type="button" class="btn-clear-photo" onclick="clearPhotoSelection('instaFileInput', 'instaPhotoPreview', 'instaPhotoBase64', 'instaPhotoWrap')">
+              <i class='bx bx-x'></i> Remove
+            </button>
           </div>
           <input type="hidden" id="instaPhotoBase64">
-          <input type="text" id="instaImageUrl" class="form-control" placeholder="or photo URL/path...">
-          <img id="instaPhotoPreview" class="photo-preview">
+          <input type="text" id="instaImageUrl" class="form-control" placeholder="or paste existing photo path..." style="margin-top: 0.5rem;">
         </div>
         <div class="form-group">
           <label>Post Caption</label>
-          <textarea id="instaCaption" class="form-control" rows="3" required placeholder="Write a short description or caption..."></textarea>
+          <textarea id="instaCaption" class="form-control" rows="3" required placeholder="Write a caption or description..."></textarea>
         </div>
         <div class="form-group">
           <label>Date</label>
           <input type="date" id="instaDate" class="form-control" required>
         </div>
-        <button type="submit" class="btn btn-primary">
+        <button type="submit" class="btn btn-primary" id="btnSaveInsta">
           <i class='bx bx-cloud-upload'></i> Save &amp; Upload Update
         </button>
       </form>
@@ -681,9 +823,9 @@
         </div>
         <div class="form-group">
           <label>Description</label>
-          <textarea id="expDescription" class="form-control" rows="3" required></textarea>
+          <textarea id="expDescription" class="form-control" rows="3" required placeholder="Details of teaching or coaching activities"></textarea>
         </div>
-        <button type="submit" class="btn btn-primary">
+        <button type="submit" class="btn btn-primary" id="btnSaveExp">
           <i class='bx bx-check-circle'></i> Save Timeline Role
         </button>
       </form>
@@ -700,17 +842,17 @@
     let blogPosts = [];
     let instaPosts = [];
 
-    const API_ENDPOINT = '/.netlify/functions/save-content';
-    const ALT_API_ENDPOINT = '/api/save-content';
-
     // Init on load
     document.addEventListener('DOMContentLoaded', () => {
       const savedAuth = localStorage.getItem('cms_auth');
       if (savedAuth) {
         try {
           authData = JSON.parse(savedAuth);
-          showDashboard();
-          loadAllData();
+          if (authData && authData.token) {
+            showDashboard();
+            loadAllData();
+            checkGitHubStatus();
+          }
         } catch(e) {
           localStorage.removeItem('cms_auth');
         }
@@ -724,7 +866,7 @@
       e.preventDefault();
       const pin = document.getElementById('pinInput').value;
       const btn = document.getElementById('btnLogin');
-      btn.innerHTML = `<span class="spinner"></span> Verifying...`;
+      btn.innerHTML = `<span class="spinner"></span> Verifying PIN...`;
       btn.disabled = true;
 
       try {
@@ -735,6 +877,7 @@
           showToast('Welcome back! Logged in successfully.', 'success');
           showDashboard();
           loadAllData();
+          checkGitHubStatus();
         } else {
           showToast(res.error || 'Incorrect PIN', 'error');
         }
@@ -751,64 +894,122 @@
       localStorage.removeItem('cms_auth');
       document.getElementById('dashboardView').classList.add('hidden');
       document.getElementById('btnLogout').classList.add('hidden');
+      document.getElementById('statusBadge').classList.add('hidden');
       document.getElementById('authView').classList.remove('hidden');
-      showToast('Logged out.', 'success');
+      showToast('Logged out.', 'info');
     }
 
     function showDashboard() {
       document.getElementById('authView').classList.add('hidden');
       document.getElementById('dashboardView').classList.remove('hidden');
       document.getElementById('btnLogout').classList.remove('hidden');
+      document.getElementById('statusBadge').classList.remove('hidden');
     }
 
     // ------------------------------------
-    // API CALL WRAPPER
+    // GITHUB CONNECTION HEALTH CHECK
+    // ------------------------------------
+    async function checkGitHubStatus(manual = false) {
+      const badge = document.getElementById('statusBadge');
+      const badgeText = document.getElementById('statusBadgeText');
+      const setupAlert = document.getElementById('setupAlert');
+      if (!badge || !authData.token) return;
+
+      badge.className = 'status-badge checking';
+      badgeText.textContent = 'Checking...';
+
+      try {
+        const res = await callBackend({
+          action: 'check_status',
+          token: authData.token,
+          timestamp: authData.timestamp
+        });
+
+        if (res.configured) {
+          badge.className = 'status-badge connected';
+          badgeText.textContent = 'GitHub Connected';
+          badge.title = `Connected to ${res.repo} (${res.branch}). Ready to push!`;
+          if (setupAlert) setupAlert.classList.add('hidden');
+          if (manual) showToast('✅ GitHub connection verified! Ready to post.', 'success');
+        } else {
+          badge.className = 'status-badge error';
+          badgeText.textContent = 'Token Missing';
+          badge.title = res.error || 'GITHUB_TOKEN is missing';
+          if (setupAlert) setupAlert.classList.remove('hidden');
+          if (manual) showToast(res.error || 'GITHUB_TOKEN is missing in Netlify/Vercel settings.', 'error');
+        }
+      } catch (err) {
+        badge.className = 'status-badge error';
+        badgeText.textContent = 'API Offline';
+        if (manual) showToast('Could not reach backend function: ' + err.message, 'error');
+      }
+    }
+
+    // ------------------------------------
+    // API CALL WRAPPER (Netlify & Vercel)
     // ------------------------------------
     async function callBackend(payload) {
-      let endpoint = API_ENDPOINT;
-      let res;
-      try {
-        res = await fetch(endpoint, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(payload)
-        });
-        if (res.status === 404) {
-          endpoint = ALT_API_ENDPOINT;
-          res = await fetch(endpoint, {
+      const endpoints = ['/api/save-content', '/.netlify/functions/save-content'];
+      let lastError = null;
+
+      for (const endpoint of endpoints) {
+        try {
+          const res = await fetch(endpoint, {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify(payload)
           });
-        }
-      } catch(e) {
-        endpoint = ALT_API_ENDPOINT;
-        res = await fetch(endpoint, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(payload)
-        });
-      }
 
-      const data = await res.json();
-      if (!res.ok) {
-        throw new Error(data.error || `HTTP ${res.status}`);
+          if (res.status === 404) {
+            continue; // try the next endpoint
+          }
+
+          const contentType = res.headers.get('content-type') || '';
+          let data;
+          if (contentType.includes('application/json')) {
+            data = await res.json();
+          } else {
+            const raw = await res.text();
+            throw new Error(`Server returned HTTP ${res.status}: ${raw.slice(0, 100)}`);
+          }
+
+          if (!res.ok) {
+            throw new Error(data.error || `HTTP ${res.status}`);
+          }
+          return data;
+        } catch(err) {
+          lastError = err;
+        }
       }
-      return data;
+      throw lastError || new Error('Failed to connect to admin API.');
     }
 
     // ------------------------------------
     // DATA LOADING
     // ------------------------------------
     async function loadAllData() {
+      const bust = `?t=${Date.now()}`;
       try {
+        const fetchJson = async (path) => {
+          try {
+            const r = await fetch(path + bust);
+            if (r.ok) return await r.json();
+          } catch(e) {}
+          // Fallback relative path
+          try {
+            const r2 = await fetch('../' + path + bust);
+            if (r2.ok) return await r2.json();
+          } catch(e) {}
+          return null;
+        };
+
         const [blogRes, instaRes, contentRes] = await Promise.all([
-          fetch('../data/blog-posts.json').then(r => r.json()).catch(() => []),
-          fetch('../data/instagram-posts.json').then(r => r.json()).catch(() => []),
-          fetch('../data/site-content.json').then(r => r.json()).catch(() => ({}))
+          fetchJson('data/blog-posts.json'),
+          fetchJson('data/instagram-posts.json'),
+          fetchJson('data/site-content.json')
         ]);
 
-        blogPosts = Array.isArray(blogRes) ? blogRes : (blogRes.posts || []);
+        blogPosts = Array.isArray(blogRes) ? blogRes : ((blogRes && blogRes.posts) || []);
         instaPosts = Array.isArray(instaRes) ? instaRes : [];
         siteContent = contentRes || {};
 
@@ -839,7 +1040,7 @@
     function renderBlogList() {
       const container = document.getElementById('blogList');
       if (blogPosts.length === 0) {
-        container.innerHTML = `<p style="color:var(--color-muted); text-align:center; padding: 2rem;">No blog posts yet.</p>`;
+        container.innerHTML = `<p style="color:var(--color-muted); text-align:center; padding: 2rem;">No blog articles yet. Click "Add Article" above to create one!</p>`;
         return;
       }
 
@@ -848,14 +1049,14 @@
           <div class="item-card-header">
             <div>
               <div class="item-card-title">${escapeHtml(post.title)}</div>
-              <small style="color: var(--color-muted);">${escapeHtml(post.category)} | ${post.date}</small>
+              <small style="color: var(--color-muted);">${escapeHtml(post.category || 'General')} | ${post.date || ''}</small>
             </div>
             <div class="item-card-actions">
               <button class="btn-icon" onclick="editBlog('${post.id}')" title="Edit"><i class='bx bx-edit-alt'></i></button>
               <button class="btn-icon delete" onclick="deleteBlog('${post.id}')" title="Delete"><i class='bx bx-trash'></i></button>
             </div>
           </div>
-          <div class="item-card-desc">${escapeHtml(post.excerpt)}</div>
+          <div class="item-card-desc">${escapeHtml(post.excerpt || '')}</div>
         </div>
       `).join('');
     }
@@ -868,10 +1069,10 @@
       document.getElementById('blogImageUrl').value = post ? (post.imageUrl || post.image || '') : '';
       document.getElementById('blogExcerpt').value = post ? post.excerpt : '';
       document.getElementById('blogBody').value = post ? (post.body || '') : '';
-      document.getElementById('blogPhotoPreview').style.display = 'none';
-      document.getElementById('blogPhotoBase64').value = '';
       
-      document.getElementById('blogModalTitle').textContent = post ? 'Edit Blog Post' : 'Add Blog Post';
+      clearPhotoSelection('blogFileInput', 'blogPhotoPreview', 'blogPhotoBase64', 'blogPhotoWrap');
+
+      document.getElementById('blogModalTitle').textContent = post ? 'Edit Blog Article' : 'Add Blog Article';
       document.getElementById('blogModal').classList.add('active');
     }
 
@@ -887,59 +1088,73 @@
     async function deleteBlog(id) {
       if (!confirm('Are you sure you want to delete this blog post?')) return;
       blogPosts = blogPosts.filter(p => p.id !== id);
-      await saveJsonFile('data/blog-posts.json', blogPosts, 'Delete blog post');
+      await saveJsonFile('data/blog-posts.json', blogPosts, 'Delete blog article');
       renderBlogList();
     }
 
     async function handleSaveBlog(e) {
       e.preventDefault();
-      const id = document.getElementById('blogId').value || 'post-' + Date.now();
-      const title = document.getElementById('blogTitle').value;
-      const category = document.getElementById('blogCategory').value;
-      const date = document.getElementById('blogDate').value;
-      let imageUrl = document.getElementById('blogImageUrl').value;
-      const photoBase64 = document.getElementById('blogPhotoBase64').value;
-      const excerpt = document.getElementById('blogExcerpt').value;
-      const body = document.getElementById('blogBody').value;
+      const saveBtn = document.getElementById('btnSaveBlog');
+      const originalText = saveBtn.innerHTML;
+      saveBtn.disabled = true;
+      saveBtn.innerHTML = `<span class="spinner"></span> Processing...`;
 
-      // Handle photo upload if file picked from phone
-      if (photoBase64) {
-        const photoFilename = `blog-${Date.now()}.jpg`;
-        showToast('Uploading photo to GitHub...', 'info');
-        const uploadRes = await callBackend({
-          action: 'upload_photo',
-          token: authData.token,
-          timestamp: authData.timestamp,
-          filename: photoFilename,
-          contentBase64: photoBase64
-        });
-        if (uploadRes.success) {
-          imageUrl = uploadRes.imageUrl;
+      try {
+        const id = document.getElementById('blogId').value || 'post-' + Date.now();
+        const title = document.getElementById('blogTitle').value.trim();
+        const category = document.getElementById('blogCategory').value.trim();
+        const date = document.getElementById('blogDate').value;
+        let imageUrl = document.getElementById('blogImageUrl').value.trim();
+        const photoBase64 = document.getElementById('blogPhotoBase64').value;
+        const excerpt = document.getElementById('blogExcerpt').value.trim();
+        const body = document.getElementById('blogBody').value.trim();
+
+        // Handle photo upload if file picked from phone
+        if (photoBase64) {
+          saveBtn.innerHTML = `<span class="spinner"></span> Uploading photo to GitHub...`;
+          showToast('Uploading photo to repository...', 'info');
+          const photoFilename = `blog-${Date.now()}.jpg`;
+          const uploadRes = await callBackend({
+            action: 'upload_photo',
+            token: authData.token,
+            timestamp: authData.timestamp,
+            filename: photoFilename,
+            contentBase64: photoBase64
+          });
+          if (uploadRes.success) {
+            imageUrl = uploadRes.imageUrl;
+          }
         }
+
+        const postObj = {
+          id,
+          title,
+          slug: title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, ''),
+          category,
+          date,
+          imageUrl: imageUrl || 'Photos/pravin-profile.png',
+          excerpt,
+          body,
+          published: true
+        };
+
+        const existingIndex = blogPosts.findIndex(p => p.id === id);
+        if (existingIndex >= 0) {
+          blogPosts[existingIndex] = postObj;
+        } else {
+          blogPosts.unshift(postObj);
+        }
+
+        saveBtn.innerHTML = `<span class="spinner"></span> Saving to GitHub...`;
+        await saveJsonFile('data/blog-posts.json', blogPosts, `Save blog article: ${title}`);
+        renderBlogList();
+        closeBlogModal();
+      } catch (err) {
+        showToast('Failed to save article: ' + err.message, 'error');
+      } finally {
+        saveBtn.disabled = false;
+        saveBtn.innerHTML = originalText;
       }
-
-      const postObj = {
-        id,
-        title,
-        slug: title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, ''),
-        category,
-        date,
-        imageUrl: imageUrl || 'Photos/pravin-profile.png',
-        excerpt,
-        body,
-        published: true
-      };
-
-      const existingIndex = blogPosts.findIndex(p => p.id === id);
-      if (existingIndex >= 0) {
-        blogPosts[existingIndex] = postObj;
-      } else {
-        blogPosts.unshift(postObj);
-      }
-
-      closeBlogModal();
-      await saveJsonFile('data/blog-posts.json', blogPosts, `Save blog post: ${title}`);
-      renderBlogList();
     }
 
     // ------------------------------------
@@ -948,13 +1163,13 @@
     function renderInstaList() {
       const container = document.getElementById('instaList');
       if (instaPosts.length === 0) {
-        container.innerHTML = `<p style="color:var(--color-muted); text-align:center; padding: 2rem;">No gallery photos yet.</p>`;
+        container.innerHTML = `<p style="color:var(--color-muted); text-align:center; padding: 2rem;">No gallery photos yet. Click "New Photo" to upload one from your phone!</p>`;
         return;
       }
 
       container.innerHTML = instaPosts.map(post => `
         <div class="item-card">
-          ${post.imageUrl ? `<img src="../${post.imageUrl}" class="item-card-img" onerror="this.src='${post.imageUrl}'">` : ''}
+          ${post.imageUrl ? `<img src="/${post.imageUrl}" class="item-card-img" onerror="this.src='../${post.imageUrl}'; this.onerror=function(){this.src='${post.imageUrl}'}">` : ''}
           <div class="item-card-header">
             <div>
               <div class="item-card-desc" style="color:var(--color-text); font-weight:500;">${escapeHtml(post.caption)}</div>
@@ -973,8 +1188,7 @@
       document.getElementById('instaCaption').value = '';
       document.getElementById('instaDate').value = new Date().toISOString().split('T')[0];
       document.getElementById('instaImageUrl').value = '';
-      document.getElementById('instaPhotoPreview').style.display = 'none';
-      document.getElementById('instaPhotoBase64').value = '';
+      clearPhotoSelection('instaFileInput', 'instaPhotoPreview', 'instaPhotoBase64', 'instaPhotoWrap');
       document.getElementById('instaModal').classList.add('active');
     }
 
@@ -991,38 +1205,52 @@
 
     async function handleSaveInsta(e) {
       e.preventDefault();
-      const id = 'insta-' + Date.now();
-      const caption = document.getElementById('instaCaption').value;
-      const date = document.getElementById('instaDate').value;
-      let imageUrl = document.getElementById('instaImageUrl').value;
-      const photoBase64 = document.getElementById('instaPhotoBase64').value;
+      const saveBtn = document.getElementById('btnSaveInsta');
+      const originalText = saveBtn.innerHTML;
+      saveBtn.disabled = true;
+      saveBtn.innerHTML = `<span class="spinner"></span> Processing...`;
 
-      if (!imageUrl && !photoBase64) {
-        showToast('Please select a photo from your phone!', 'error');
-        return;
-      }
+      try {
+        const id = 'insta-' + Date.now();
+        const caption = document.getElementById('instaCaption').value.trim();
+        const date = document.getElementById('instaDate').value;
+        let imageUrl = document.getElementById('instaImageUrl').value.trim();
+        const photoBase64 = document.getElementById('instaPhotoBase64').value;
 
-      if (photoBase64) {
-        const photoFilename = `gallery-${Date.now()}.jpg`;
-        showToast('Uploading photo...', 'info');
-        const uploadRes = await callBackend({
-          action: 'upload_photo',
-          token: authData.token,
-          timestamp: authData.timestamp,
-          filename: photoFilename,
-          contentBase64: photoBase64
-        });
-        if (uploadRes.success) {
-          imageUrl = uploadRes.imageUrl;
+        if (!imageUrl && !photoBase64) {
+          showToast('Please pick a photo from your phone!', 'error');
+          return;
         }
+
+        if (photoBase64) {
+          saveBtn.innerHTML = `<span class="spinner"></span> Uploading photo to GitHub...`;
+          showToast('Uploading photo to repository...', 'info');
+          const photoFilename = `gallery-${Date.now()}.jpg`;
+          const uploadRes = await callBackend({
+            action: 'upload_photo',
+            token: authData.token,
+            timestamp: authData.timestamp,
+            filename: photoFilename,
+            contentBase64: photoBase64
+          });
+          if (uploadRes.success) {
+            imageUrl = uploadRes.imageUrl;
+          }
+        }
+
+        const postObj = { id, imageUrl, caption, date };
+        instaPosts.unshift(postObj);
+
+        saveBtn.innerHTML = `<span class="spinner"></span> Saving to GitHub...`;
+        await saveJsonFile('data/instagram-posts.json', instaPosts, 'Add gallery update');
+        renderInstaList();
+        closeInstaModal();
+      } catch (err) {
+        showToast('Failed to save photo: ' + err.message, 'error');
+      } finally {
+        saveBtn.disabled = false;
+        saveBtn.innerHTML = originalText;
       }
-
-      const postObj = { id, imageUrl, caption, date };
-      instaPosts.unshift(postObj);
-
-      closeInstaModal();
-      await saveJsonFile('data/instagram-posts.json', instaPosts, 'Add gallery update');
-      renderInstaList();
     }
 
     // ------------------------------------
@@ -1073,17 +1301,29 @@
 
     async function handleSaveExp(e) {
       e.preventDefault();
-      const id = 'exp-' + Date.now();
-      const role = document.getElementById('expRole').value;
-      const duration = document.getElementById('expDuration').value;
-      const description = document.getElementById('expDescription').value;
+      const saveBtn = document.getElementById('btnSaveExp');
+      const originalText = saveBtn.innerHTML;
+      saveBtn.disabled = true;
+      saveBtn.innerHTML = `<span class="spinner"></span> Saving...`;
 
-      if (!siteContent.experience) siteContent.experience = [];
-      siteContent.experience.push({ id, role, duration, description });
+      try {
+        const id = 'exp-' + Date.now();
+        const role = document.getElementById('expRole').value.trim();
+        const duration = document.getElementById('expDuration').value.trim();
+        const description = document.getElementById('expDescription').value.trim();
 
-      closeExpModal();
-      await saveJsonFile('data/site-content.json', siteContent, `Add experience: ${role}`);
-      renderExpList();
+        if (!siteContent.experience) siteContent.experience = [];
+        siteContent.experience.push({ id, role, duration, description });
+
+        await saveJsonFile('data/site-content.json', siteContent, `Add experience: ${role}`);
+        renderExpList();
+        closeExpModal();
+      } catch (err) {
+        showToast('Failed to save experience: ' + err.message, 'error');
+      } finally {
+        saveBtn.disabled = false;
+        saveBtn.innerHTML = originalText;
+      }
     }
 
     // ------------------------------------
@@ -1113,78 +1353,144 @@
 
     async function handleSaveSiteInfo(e) {
       e.preventDefault();
-      if (!siteContent.hero) siteContent.hero = {};
-      if (!siteContent.about) siteContent.about = {};
-      if (!siteContent.contact) siteContent.contact = {};
+      const saveBtn = document.getElementById('btnSaveSiteInfo');
+      const originalText = saveBtn.innerHTML;
+      saveBtn.disabled = true;
+      saveBtn.innerHTML = `<span class="spinner"></span> Saving to GitHub...`;
 
-      siteContent.hero.badge = document.getElementById('heroBadgeInput').value;
-      siteContent.hero.headlinePrefix = document.getElementById('headlinePrefixInput').value;
-      siteContent.hero.headlineAccent = document.getElementById('headlineAccentInput').value;
-      siteContent.hero.headlineSuffix = document.getElementById('headlineSuffixInput').value;
-      siteContent.hero.subHeadline = document.getElementById('subHeadlineInput').value;
+      try {
+        if (!siteContent.hero) siteContent.hero = {};
+        if (!siteContent.about) siteContent.about = {};
+        if (!siteContent.contact) siteContent.contact = {};
 
-      siteContent.about.careerObjective = document.getElementById('careerObjInput').value;
-      siteContent.about.born = document.getElementById('bornInput').value;
-      siteContent.about.basedIn = document.getElementById('basedInInput').value;
-      siteContent.about.interests = document.getElementById('interestsInput').value;
+        siteContent.hero.badge = document.getElementById('heroBadgeInput').value.trim();
+        siteContent.hero.headlinePrefix = document.getElementById('headlinePrefixInput').value;
+        siteContent.hero.headlineAccent = document.getElementById('headlineAccentInput').value;
+        siteContent.hero.headlineSuffix = document.getElementById('headlineSuffixInput').value;
+        siteContent.hero.subHeadline = document.getElementById('subHeadlineInput').value.trim();
 
-      siteContent.contact.email = document.getElementById('emailInput').value;
-      siteContent.contact.phone = document.getElementById('phoneInput').value;
-      siteContent.contact.phoneRaw = document.getElementById('phoneInput').value.replace(/[^0-9+]/g, '');
-      siteContent.contact.youtubeUrl = document.getElementById('ytUrlInput').value;
-      siteContent.contact.address = document.getElementById('addressInput').value;
+        siteContent.about.careerObjective = document.getElementById('careerObjInput').value.trim();
+        siteContent.about.born = document.getElementById('bornInput').value.trim();
+        siteContent.about.basedIn = document.getElementById('basedInInput').value.trim();
+        siteContent.about.interests = document.getElementById('interestsInput').value.trim();
 
-      await saveJsonFile('data/site-content.json', siteContent, 'Update site text & info');
+        siteContent.contact.email = document.getElementById('emailInput').value.trim();
+        siteContent.contact.phone = document.getElementById('phoneInput').value.trim();
+        siteContent.contact.phoneRaw = document.getElementById('phoneInput').value.replace(/[^0-9+]/g, '');
+        siteContent.contact.youtubeUrl = document.getElementById('ytUrlInput').value.trim();
+        siteContent.contact.address = document.getElementById('addressInput').value.trim();
+
+        await saveJsonFile('data/site-content.json', siteContent, 'Update site text & info');
+      } catch (err) {
+        showToast('Failed to save site info: ' + err.message, 'error');
+      } finally {
+        saveBtn.disabled = false;
+        saveBtn.innerHTML = originalText;
+      }
     }
 
     // ------------------------------------
     // COMMON SAVE TO GITHUB
     // ------------------------------------
     async function saveJsonFile(filePath, dataObj, commitMsg) {
-      showToast('Saving commit to GitHub...', 'info');
-      try {
-        const res = await callBackend({
-          action: 'save_file',
-          token: authData.token,
-          timestamp: authData.timestamp,
-          filePath: filePath,
-          content: JSON.stringify(dataObj, null, 2),
-          commitMessage: commitMsg
-        });
+      showToast('Pushing commit to GitHub...', 'info');
+      const res = await callBackend({
+        action: 'save_file',
+        token: authData.token,
+        timestamp: authData.timestamp,
+        filePath: filePath,
+        content: JSON.stringify(dataObj, null, 2),
+        commitMessage: commitMsg
+      });
 
-        if (res.success) {
-          showToast('✅ Saved! Changes will be live on site in 1-2 minutes.', 'success');
-        } else {
-          showToast(res.error || 'Failed to save', 'error');
-        }
-      } catch(err) {
-        showToast('Save failed: ' + err.message, 'error');
+      if (res.success) {
+        showToast('✅ Saved! Updates will be live on the site in ~1 minute.', 'success');
+      } else {
+        throw new Error(res.error || 'Failed to commit');
       }
     }
 
     // ------------------------------------
-    // UTILS & IMAGE PREVIEW
+    // CLIENT-SIDE PHOTO COMPRESSION (For Phones)
     // ------------------------------------
-    function previewImage(input, imgId, base64Id) {
-      if (input.files && input.files[0]) {
+    function compressAndProcessImage(file, maxWidth = 1600, maxHeight = 1600, quality = 0.82) {
+      return new Promise((resolve, reject) => {
         const reader = new FileReader();
+        reader.onerror = () => reject(new Error('Failed to read image file'));
         reader.onload = function(e) {
-          const preview = document.getElementById(imgId);
-          preview.src = e.target.result;
-          preview.style.display = 'block';
-          document.getElementById(base64Id).value = e.target.result;
+          const img = new Image();
+          img.onerror = () => reject(new Error('Invalid image data'));
+          img.onload = function() {
+            let width = img.width;
+            let height = img.height;
+
+            if (width > maxWidth || height > maxHeight) {
+              if (width > height) {
+                height = Math.round((height * maxWidth) / width);
+                width = maxWidth;
+              } else {
+                width = Math.round((width * maxHeight) / height);
+                height = maxHeight;
+              }
+            }
+
+            const canvas = document.createElement('canvas');
+            canvas.width = width;
+            canvas.height = height;
+            const ctx = canvas.getContext('2d');
+            ctx.drawImage(img, 0, 0, width, height);
+
+            const compressedBase64 = canvas.toDataURL('image/jpeg', quality);
+            resolve(compressedBase64);
+          };
+          img.src = e.target.result;
         };
-        reader.readAsDataURL(input.files[0]);
+        reader.readAsDataURL(file);
+      });
+    }
+
+    async function handleImagePick(input, imgId, base64Id, wrapId) {
+      if (!input.files || !input.files[0]) return;
+      const file = input.files[0];
+      showToast('Optimizing photo for mobile upload...', 'info');
+
+      try {
+        const compressedBase64 = await compressAndProcessImage(file, 1600, 1600, 0.82);
+        document.getElementById(base64Id).value = compressedBase64;
+        const preview = document.getElementById(imgId);
+        preview.src = compressedBase64;
+        const wrap = document.getElementById(wrapId);
+        if (wrap) wrap.style.display = 'block';
+        showToast('Photo optimized and ready to upload!', 'success');
+      } catch (err) {
+        showToast('Image processing error: ' + err.message, 'error');
       }
     }
 
+    function clearPhotoSelection(inputId, imgId, base64Id, wrapId) {
+      const fileInput = document.getElementById(inputId);
+      if (fileInput) fileInput.value = '';
+      const base64Input = document.getElementById(base64Id);
+      if (base64Input) base64Input.value = '';
+      const img = document.getElementById(imgId);
+      if (img) img.src = '';
+      const wrap = document.getElementById(wrapId);
+      if (wrap) wrap.style.display = 'none';
+    }
+
+    // ------------------------------------
+    // UTILS & TOAST
+    // ------------------------------------
+    let toastTimeout = null;
     function showToast(msg, type = 'info') {
       const toast = document.getElementById('toast');
+      if (!toast) return;
       toast.textContent = msg;
       toast.className = `toast active ${type}`;
-      setTimeout(() => {
+      if (toastTimeout) clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
         toast.classList.remove('active');
-      }, 4500);
+      }, 5000);
     }
 
     function escapeHtml(str) {

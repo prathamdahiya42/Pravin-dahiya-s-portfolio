@@ -329,25 +329,27 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     /* ==========================================
-       Fetch Data Files
+       Fetch Data Files (Cache-Busted)
        ========================================== */
-    fetch('data/blog-posts.json')
+    const cacheBust = `?t=${Date.now()}`;
+
+    fetch(`data/blog-posts.json${cacheBust}`)
         .then(res => res.ok ? res.json() : Promise.reject(res))
         .then(data => renderBlogPosts(Array.isArray(data) ? data : data.posts))
         .catch(() => {
             // Try content/posts.json fallback
-            fetch('content/posts.json')
+            fetch(`content/posts.json${cacheBust}`)
                 .then(res => res.json())
                 .then(data => renderBlogPosts(data.posts || []))
                 .catch(() => {});
         });
 
-    fetch('data/instagram-posts.json')
+    fetch(`data/instagram-posts.json${cacheBust}`)
         .then(res => res.ok ? res.json() : Promise.reject(res))
         .then(data => renderInstaPosts(data))
         .catch(() => {});
 
-    fetch('data/site-content.json')
+    fetch(`data/site-content.json${cacheBust}`)
         .then(res => res.ok ? res.json() : Promise.reject(res))
         .then(data => renderSiteContent(data))
         .catch(() => {});
